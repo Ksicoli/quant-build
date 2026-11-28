@@ -1,0 +1,75 @@
+{
+  "_comment": "ECON1501 Option 2 全局统一配置（成员 E 维护）。改动须全组确认；正式样本外评估前必须冻结本文件，任何改动都会体现在 run_manifest.json 的 config_snapshot 中。",
+  "active_feature_set": "classic_10",
+  "feature_sets": {
+    "classic_10": [
+      "be_me",
+      "ocf_me",
+      "gp_at",
+      "at_gr1",
+      "capx_gr1",
+      "ret_12_1",
+      "ret_1_0",
+      "beta_60m",
+      "ivol_capm_252d",
+      "ami_126d"
+    ],
+    "quality_surprise_10": [
+      "qmj_prof",
+      "qmj_safety",
+      "f_score",
+      "cop_at",
+      "fcf_me",
+      "niq_su",
+      "rd_me",
+      "noa_at",
+      "resff3_12_1",
+      "turnover_126d"
+    ],
+    "mispricing_lowvol_10": [
+      "mispricing_perf",
+      "mispricing_mgmt",
+      "eqnpo_me",
+      "intrinsic_value",
+      "betabab_1260d",
+      "ivol_ff3_21d",
+      "rmax5_21d",
+      "prc_highprc_252d",
+      "ret_6_1",
+      "zero_trades_126d"
+    ]
+  },
+  "universe_filter": {
+    "min_prc": 5.0,
+    "min_me": 100.0
+  },
+  "periods": {
+    "dev": {
+      "start": "2019-01",
+      "end": "2020-12",
+      "val_years": 1
+    },
+    "oos": {
+      "start": "2021-01",
+      "end": "2026-08",
+      "val_years": 2
+    }
+  },
+  "model": {
+    "alphas": [0.0001, 0.001, 0.01, 0.1, 1.0, 10.0],
+    "huber_c": 1.345,
+    "min_delta": 0.0001
+  },
+  "portfolio": {
+    "n_stocks": 150,
+    "buffer_core": 100,
+    "buffer_keep": 200,
+    "cost_bps_list": [0.0, 10.0, 25.0, 50.0],
+    "primary_cost_bps": 10.0
+  },
+  "evaluation": {
+    "bootstrap_block_size": 6,
+    "bootstrap_reps": 2000,
+    "random_seed": 2026
+  }
+}
