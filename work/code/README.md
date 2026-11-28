@@ -126,7 +126,7 @@ python work/code/run.py --data chars_final_with_names.parquet --mode oos --outpu
 
 ## 6. 流水线与中间文件流转
 
-\`\`\`text
+```text
 chars_final_with_names.parquet
         │  ① data_prep.run_data_prep(data_path, config, output_dir)
         ▼
@@ -144,7 +144,7 @@ scorecard.csv + attribution_and_bootstrap.csv + figures/*.png
         │  ⑥ write_run_manifest(data_path, config, mode, output_dir)（运行指纹）
         ▼
 extreme_returns_check.csv + run_manifest.json
-\`\`\`
+```
 
 每阶段均打印清晰日志与耗时；阶段异常会终止流水线、记录完整堆栈，并尽力补写
 \`run_status = "failed"\` 的运行指纹供排查。
