@@ -24,7 +24,7 @@ python work/code/run.py --data chars_final_with_names.parquet --mode oos --outpu
 
 ## 目录结构
 
-\`\`\`text
+```text
 .
 |-- .gitignore                  # 排除受限数据与运行产物
 |-- README.md                   # 本文件
@@ -38,4 +38,4 @@ python work/code/run.py --data chars_final_with_names.parquet --mode oos --outpu
         |-- models.py           # 滚动预测模型（成员 B，待合入）
         |-- backtest.py         # 组合构建与成本回测（成员 C，待合入）
         \`-- evaluate.py        # 统计检验、绩效汇总与图表（成员 D，待合入）
-\`\`\`
+```
