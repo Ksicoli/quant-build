@@ -34,7 +34,7 @@ python work/code/run.py --data chars_final_with_names.parquet --mode oos --outpu
         |-- config.json         # 全局统一配置（成员 E）
         |-- run.py              # 主控流水线 + 极端收益体检 + 运行指纹（成员 E）
         |-- requirements.txt    # 固定版本依赖清单（成员 E）
-        |-- data_prep.py        # 数据准备与样本审计（成员 A，待合入）
+        |-- data_prep.py        # 数据准备与样本审计（成员 A）
         |-- models.py           # 滚动预测模型（成员 B，待合入）
         |-- backtest.py         # 组合构建与成本回测（成员 C，待合入）
         \`-- evaluate.py        # 统计检验、绩效汇总与图表（成员 D，待合入）
