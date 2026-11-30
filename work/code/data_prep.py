@@ -22,7 +22,7 @@ Design rules enforced here (course specification):
     clipped, filled or winsorized.
 
 Usage:
-    python data_prep.py --data chars_final_with_names.parquet --output work/results
+    python work/code/data_prep.py --data chars_final_with_names.parquet --output work/results
 """
 
 from __future__ import annotations
@@ -355,6 +355,12 @@ def run(data_path: Path, output_dir: Path, features: list[str]) -> dict:
            summary["missing_labels_delisting"], summary["missing_labels_interior_gap"]))
     log("Saved %s, %s, data_prep_summary.json" % (panel_path.name, audit_path.name))
     return summary
+
+
+def run_data_prep(data_path: Path, config: dict, output_dir: Path) -> dict:
+    """Run data preparation using the pipeline's active feature set."""
+    features = config["feature_sets"][config["active_feature_set"]]
+    return run(data_path, output_dir, features)
 
 
 def main() -> None:
