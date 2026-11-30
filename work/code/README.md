@@ -35,7 +35,7 @@
 
 ## 2. 目录结构
 
-\`\`\`text
+```text
 FinTech/
 |-- chars_final_with_names.parquet   # 教师提供的原始数据【仅存本地，严禁上传/外传】
 |-- group-plan.md                    # 小组详细规划
@@ -50,7 +50,7 @@ FinTech/
 |       |-- backtest.py              # 成员 C：组合构建与成本回测
 |       \`-- evaluate.py             # 成员 D：统计评估与学术图表
 \`-- work/results/                   # 运行 run.py --mode oos 自动生成的全部结果
-\`\`\`
+```
 
 ## 3. 环境准备
 
