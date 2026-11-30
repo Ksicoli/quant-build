@@ -14,9 +14,9 @@ Design rules enforced here (course specification):
   * Risk-free rate is recovered from the panel itself (ret - ret_exc), cross-
     sectionally identical within a month, and mapped to the holding month.
     No external Treasury series is downloaded.
-  * Investable universe uses only information observable at the rebalance date:
-    price >= 5 USD and market equity >= 100 USD million. The availability of
-    the FUTURE return is never used to drop stocks.
+  * Investable universe uses the shared configuration's price and size
+    thresholds, applied to information observable at the rebalance date.
+    The availability of the FUTURE return is never used to drop stocks.
   * Feature values are passed through untouched (no clipping/filling/scaling
     here; B fits those transforms on training rows only). Returns are never
     clipped, filled or winsorized.
@@ -65,30 +65,10 @@ turnover_var_126d z_score zero_trades_126d zero_trades_21d zero_trades_252d
 if len(FEATURES) != 147:  # guard against a corrupted / edited whitelist
     raise RuntimeError("Feature whitelist must contain exactly 147 names, got %d." % len(FEATURES))
 
-# The ten characteristics this team actually uses as predictors.
-SELECTED_FEATURES = [
-    "be_me",           # value: book equity / market equity
-    "ret_12_1",        # 12-1 month momentum
-    "ret_1_0",         # one-month reversal
-    "gp_at",           # gross profitability (gross profit / assets)
-    "ocf_at",          # cash-based profitability (operating cash flow / assets)
-    "at_gr1",          # asset growth (investment channel)
-    "beta_60m",        # market beta (60-month)
-    "ivol_capm_21d",   # idiosyncratic volatility (CAPM residuals, 21 days)
-    "bidaskhl_21d",    # relative bid-ask spread (liquidity / trading cost)
-    "f_score",         # Piotroski F-score (composite fundamental quality)
-]
-
 METADATA = [
     "permno", "date", "eom", "ret", "ret_exc", "ret_exc_lead1m",
-    "me", "prc", "source_crsp", "ticker", "company_name",
+    "me", "prc", "source_crsp", "ticker", "company_name", "beta_60m",
 ]
-
-MIN_PRICE = 5.0          # USD, ex-ante price filter (penny stocks excluded)
-MIN_MARKET_EQUITY = 100.0  # USD million, micro-cap floor
-
-EVAL_FIRST = pd.Timestamp("2021-01-01")
-EVAL_LAST = pd.Timestamp("2026-08-01")
 
 
 def log(msg: str) -> None:
@@ -111,9 +91,6 @@ def load_raw(path: Path, features: list[str]) -> pd.DataFrame:
 
 def validate_source(frame: pd.DataFrame, features: list[str]) -> pd.DataFrame:
     """Basic structural checks before any transformation."""
-    if set(features) - set(FEATURES):
-        raise ValueError("Selected features outside the 147-name whitelist: %s"
-                         % sorted(set(features) - set(FEATURES)))
     if frame[["permno", "eom"]].isna().any().any():
         raise ValueError("Missing (permno, eom) identifier.")
     if frame.duplicated(["permno", "eom"]).any():
@@ -132,9 +109,10 @@ def validate_source(frame: pd.DataFrame, features: list[str]) -> pd.DataFrame:
     for column in ("ticker", "company_name"):
         frame[column] = frame[column].astype("object")
 
-    numeric = frame[features].apply(pd.to_numeric, errors="raise").astype(float)
+    numeric_columns = list(dict.fromkeys(features + ["beta_60m"]))
+    numeric = frame[numeric_columns].apply(pd.to_numeric, errors="raise").astype(float)
     numeric.replace([np.inf, -np.inf], np.nan, inplace=True)
-    frame[features] = numeric
+    frame[numeric_columns] = numeric
     return frame
 
 
@@ -184,25 +162,32 @@ def align_holding_month(frame: pd.DataFrame, rf_table: pd.DataFrame) -> pd.DataF
     return frame
 
 
-def universe_flag(frame: pd.DataFrame) -> pd.Series:
+def universe_checks(frame: pd.DataFrame, min_prc: float, min_me: float) -> tuple[pd.Series, pd.Series]:
     """Ex-ante investability: price and size known at the rebalance date.
 
     NOTE: stock_exret (the FUTURE return) is deliberately absent from this
     expression. Missing future outcomes must not remove a stock from the
     candidate pool; they are only flagged later in the audit / backtest.
     """
-    price_ok = np.isfinite(frame["prc"]) & (frame["prc"] >= MIN_PRICE)
-    size_ok = np.isfinite(frame["me"]) & (frame["me"] >= MIN_MARKET_EQUITY)
-    return price_ok & size_ok
+    price_ok = np.isfinite(frame["prc"]) & (frame["prc"] >= min_prc)
+    size_ok = np.isfinite(frame["me"]) & (frame["me"] >= min_me)
+    return price_ok, size_ok
 
 
 # --------------------------------------------------------------------------- #
 # 4. Audit table
 # --------------------------------------------------------------------------- #
-def build_audit(frame: pd.DataFrame, features: list[str]) -> pd.DataFrame:
+def build_audit(
+    frame: pd.DataFrame,
+    price_ok: pd.Series,
+    size_ok: pd.Series,
+    thresholds: tuple[float, float],
+    eval_window: tuple[pd.Timestamp, pd.Timestamp],
+) -> pd.DataFrame:
     """One row per holding month, built with plain groupby aggregations."""
-    price_ok = np.isfinite(frame["prc"]) & (frame["prc"] >= MIN_PRICE)
-    size_ok = np.isfinite(frame["me"]) & (frame["me"] >= MIN_MARKET_EQUITY)
+    min_prc, min_me = thresholds
+    dropped_price_col = f"dropped_price_lt_{min_prc:g}"
+    dropped_size_col = f"dropped_size_lt_{min_me:g}"
     rf_row = frame["ret"].astype(float) - frame["ret_exc"].astype(float)
     key = frame["date"]
 
@@ -229,13 +214,13 @@ def build_audit(frame: pd.DataFrame, features: list[str]) -> pd.DataFrame:
         "risk_free": g["risk_free"].median(),
         "rf_cross_sectional_spread": g["rf_hi"].max() - g["rf_lo"].min(),
         "crsp_share": g["crsp"].mean(),
-        "dropped_price_lt_5": g["price_fail"].sum().astype(int),
-        "dropped_size_lt_100": g["size_fail"].sum().astype(int),
+        dropped_price_col: g["price_fail"].sum().astype(int),
+        dropped_size_col: g["size_fail"].sum().astype(int),
     }).reset_index()
 
     counts = audit["candidate_rows"].to_numpy(dtype=float)
     audit["missing_label_rate"] = np.where(counts > 0, audit["missing_label_rows"] / counts, np.nan)
-    audit["is_eval_window"] = (audit["date"] >= EVAL_FIRST) & (audit["date"] <= EVAL_LAST)
+    audit["is_eval_window"] = audit["date"].between(*eval_window)
 
     def source_label(row: pd.Series) -> str:
         if row["crsp_share"] < 0.5:
@@ -250,8 +235,8 @@ def build_audit(frame: pd.DataFrame, features: list[str]) -> pd.DataFrame:
         "Compustat_2026_source_thru_Aug28"
 
     ordered = ["date", "feature_month", "raw_rows", "candidate_rows", "labeled_rows",
-               "missing_label_rows", "missing_label_rate", "dropped_price_lt_5",
-               "dropped_size_lt_100", "risk_free", "rf_cross_sectional_spread",
+               "missing_label_rows", "missing_label_rate", dropped_price_col,
+               dropped_size_col, "risk_free", "rf_cross_sectional_spread",
                "crsp_share", "source_flag", "is_eval_window"]
     audit = audit[ordered].copy()
     audit["feature_month"] = audit["feature_month"].astype(str)
@@ -262,7 +247,19 @@ def build_audit(frame: pd.DataFrame, features: list[str]) -> pd.DataFrame:
 # --------------------------------------------------------------------------- #
 # 5. Main
 # --------------------------------------------------------------------------- #
-def run(data_path: Path, output_dir: Path, features: list[str]) -> dict:
+def run_data_prep(data_path: Path, config: dict, output_dir: Path) -> dict:
+    """Generate the candidate panel and audit using the shared configuration."""
+    features = config["feature_sets"][config["active_feature_set"]]
+    if len(features) != len(set(features)):
+        raise ValueError("Selected features must be distinct.")
+    unknown_features = set(features) - set(FEATURES)
+    if unknown_features:
+        raise ValueError(f"Selected features outside the 147-name whitelist: {sorted(unknown_features)}")
+
+    universe = config["universe_filter"]
+    thresholds = (universe["min_prc"], universe["min_me"])
+    oos = config["periods"]["oos"]
+    eval_window = (pd.Timestamp(oos["start"]), pd.Timestamp(oos["end"]))
     output_dir.mkdir(parents=True, exist_ok=True)
 
     frame = load_raw(data_path, features)
@@ -279,17 +276,18 @@ def run(data_path: Path, output_dir: Path, features: list[str]) -> dict:
         raise RuntimeError("Target column drifted during assembly.")
     frame = frame.drop(columns=["_target_check"])
 
-    frame["in_universe"] = universe_flag(frame)
+    price_ok, size_ok = universe_checks(frame, *thresholds)
+    frame["in_universe"] = price_ok & size_ok
 
-    audit = build_audit(frame, features)
+    audit = build_audit(frame, price_ok, size_ok, thresholds, eval_window)
     panel = frame.loc[frame["in_universe"]].copy()
 
     keep = ["permno", "date", "feature_date", "eom", "ticker", "company_name",
             "me", "prc", "in_universe",
-            "stock_exret", "risk_free", "stock_return"] + features
-    panel = panel[keep]
+            "stock_exret", "risk_free", "stock_return"]
+    panel = panel[list(dict.fromkeys(keep + features + ["beta_60m"]))]
     panel = panel.sort_values(["date", "permno"]).reset_index(drop=True)
-    panel["is_eval_window"] = (panel["date"] >= EVAL_FIRST) & (panel["date"] <= EVAL_LAST)
+    panel["is_eval_window"] = panel["date"].between(*eval_window)
 
     # ---- outputs -------------------------------------------------------- #
     panel_path = output_dir / "candidate_panel.parquet"
@@ -357,27 +355,20 @@ def run(data_path: Path, output_dir: Path, features: list[str]) -> dict:
     return summary
 
 
-def run_data_prep(data_path: Path, config: dict, output_dir: Path) -> dict:
-    """Run data preparation using the pipeline's active feature set."""
-    features = config["feature_sets"][config["active_feature_set"]]
-    return run(data_path, output_dir, features)
-
-
 def main() -> None:
+    from run import CODE_DIR, load_config
+
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--data", type=Path,
                         default=Path("chars_final_with_names.parquet"))
     parser.add_argument("--output", type=Path, default=Path("work/results"))
-    parser.add_argument("--features", nargs="+", default=SELECTED_FEATURES)
+    parser.add_argument("--config", type=Path, default=CODE_DIR / "config.json",
+                        help="Shared pipeline configuration (default: config.json next to this script).")
     args = parser.parse_args()
 
-    if len(args.features) != len(set(args.features)):
-        parser.error("--features must be distinct.")
-    if set(args.features) - set(FEATURES):
-        parser.error("--features must be a subset of the official 147-name whitelist.")
-
-    summaries = run(args.data.resolve(), args.output.resolve(), list(args.features))
+    config = load_config(args.config)
+    summaries = run_data_prep(args.data.resolve(), config, args.output.resolve())
     log(json.dumps({k: v for k, v in summaries.items()
                     if k not in ("feature_coverage_in_panel", "source_flag_months")},
                    ensure_ascii=False, indent=2))
