@@ -12,6 +12,7 @@ Usage from the repository root:
 from __future__ import annotations
 
 import argparse
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -139,7 +140,13 @@ def _describe_holdings(selected: pd.DataFrame, rf: float) -> dict:
     }
 
 
-def _account_path(months: list[tuple[dict, pd.DataFrame]], cost_bps: float) -> list[dict]:
+def _account_path(
+    months: list[tuple[dict, pd.DataFrame]],
+    cost_bps: float,
+    end_allocations: dict[tuple[pd.Timestamp, int], dict[int | str | None, float] | None] | None = None,
+    exchange_sales: dict[tuple[pd.Timestamp, int], float] | None = None,
+    delayed_sales: dict[pd.Timestamp, dict[str, float]] | None = None,
+) -> list[dict]:
     previous_weights = pd.Series(dtype=float)
     previous_cash = cash_wealth = wealth = peak = 1.0
     path_known = True
@@ -150,6 +157,8 @@ def _account_path(months: list[tuple[dict, pd.DataFrame]], cost_bps: float) -> l
         cash_wealth *= 1.0 + rf
         row = {**summary, "cost_bps": cost_bps, "cash_wealth": cash_wealth}
         row.update(dict.fromkeys(PATH_COLUMNS, np.nan))
+        if delayed_sales:
+            row.update(locked_weight_at_open=np.nan, delayed_sale_proceeds=np.nan)
         if summary["missing_holdings"]:
             row["status"] = "missing_selected_outcome"
             path_known = False
@@ -159,13 +168,27 @@ def _account_path(months: list[tuple[dict, pd.DataFrame]], cost_bps: float) -> l
             total = selected["stock_return"]
             if (total < -1.0 - 1e-10).any():
                 raise ValueError(f"{summary['date']:%Y-%m}: selected stock return below -100%.")
-            target = selected["weight"]
-            identifiers = target.index.union(previous_weights.index)
+            sales = (delayed_sales or {}).get(summary["date"], {})
+            locked = previous_weights.loc[previous_weights.index.isin(sales)]
+            locked_weight = float(locked.sum())
+            sale_proceeds = sum(weight * sales[ticker] for ticker, weight in locked.items())
+            # A position sold after formation cannot fund the opening rebalance.
+            liquid_fraction = 1.0 - locked_weight
+            previous_liquid = previous_weights.drop(index=locked.index)
+            target = selected["weight"] * liquid_fraction
+            identifiers = target.index.union(previous_liquid.index, sort=False) if end_allocations else target.index.union(previous_liquid.index)
             traded = float((target.reindex(identifiers, fill_value=0.0)
-                            - previous_weights.reindex(identifiers, fill_value=0.0)).abs().sum())
-            turnover = 0.5 * (traded + abs(previous_cash))
+                            - previous_liquid.reindex(identifiers, fill_value=0.0)).abs().sum())
+            turnover = 0.5 * (traded + abs(previous_cash)) + sale_proceeds
+            traded += sale_proceeds
+            if exchange_sales:
+                # A sale exchanges a stock position for cash in the holding month.
+                sale_notional = sum(weight * exchange_sales.get((summary["date"], permno), 0.0)
+                                    for permno, weight in target.items())
+                traded += sale_notional
+                turnover += sale_notional
             cost = cost_bps / 10_000.0 * traded
-            gross = summary["standalone_gross_return"]
+            gross = liquid_fraction * summary["standalone_gross_return"] + sale_proceeds - locked_weight
             net = gross - cost
             wealth *= 1.0 + net
             peak = max(peak, wealth)
@@ -173,20 +196,92 @@ def _account_path(months: list[tuple[dict, pd.DataFrame]], cost_bps: float) -> l
                        gross_return=gross, net_return=net, net_excess_return=net - rf,
                        wealth=wealth, drawdown=wealth / peak - 1.0,
                        long_excess_contribution=gross - rf, short_excess_contribution=0.0)
+            if delayed_sales:
+                row.update(locked_weight_at_open=locked_weight, delayed_sale_proceeds=sale_proceeds)
             if net <= -1.0:
                 row["status"] = "NAV_exhausted_stop"
                 path_known = False
             else:
                 row["status"] = "evaluated"
-                previous_weights = target * (1.0 + total) / (1.0 + net)
-                previous_cash = -cost / (1.0 + net)
+                previous_weights = target * (1.0 + total)
+                end_cash = sale_proceeds - cost
+                if end_allocations:
+                    for permno in target.index:
+                        allocation = end_allocations.get((summary["date"], permno))
+                        if allocation is None:
+                            continue
+                        previous_weights.loc[permno] -= target.loc[permno] * (1.0 + total.loc[permno])
+                        for successor, factor in allocation.items():
+                            value = target.loc[permno] * factor
+                            if successor is None:
+                                end_cash += value
+                            else:
+                                previous_weights.loc[successor] = previous_weights.get(successor, 0.0) + value
+                previous_weights /= 1.0 + net
+                previous_cash = end_cash / (1.0 + net)
                 if not np.isclose(previous_weights.sum() + previous_cash, 1.0, rtol=0, atol=1e-10):
                     raise RuntimeError(f"{summary['date']:%Y-%m}: drifted weights do not sum to one.")
         records.append(row)
     return records
 
 
-def run_backtest(predictions_path: Path, config: dict, output_dir: Path) -> None:
+def _load_corporate_actions(path: Path | None, predictions: pd.DataFrame) -> tuple[dict, dict, dict, dict]:
+    inactive_from, end_allocations, exchange_sales, delayed_sales = {}, {}, {}, {}
+    if path is None:
+        return inactive_from, end_allocations, exchange_sales, delayed_sales
+
+    starts = predictions.set_index(["date", "permno"])["prc"]
+    for event in json.loads(path.read_text(encoding="utf-8-sig")):
+        permno = event["permno"]
+        first_ineligible = pd.Timestamp(event["first_ineligible_month"])
+        if type(permno) is not int or permno <= 0 or permno in inactive_from or first_ineligible.day != 1:
+            raise ValueError(f"Invalid or duplicate corporate action for {permno}.")
+        inactive_from[permno] = first_ineligible
+        key = (first_ineligible - pd.DateOffset(months=1), permno)
+        if key not in starts.index:
+            continue
+        positions = event["positions"]
+        if positions is None or not np.isfinite(starts.loc[key]) or starts.loc[key] <= 0:
+            end_allocations[key] = None
+            continue
+        allocation = {}
+        for leg in positions:
+            successor = leg["ticker"] if "ticker" in leg else leg["permno"]
+            value = float(leg["usd_per_old_share"])
+            valid_identifier = (successor is None or type(successor) is int and successor > 0 and successor != permno
+                                or isinstance(successor, str) and bool(successor.strip()))
+            if not valid_identifier or successor in allocation or not np.isfinite(value) or value < 0:
+                raise ValueError(f"Invalid or duplicate settlement leg for {permno}.")
+            allocation[successor] = value / starts.loc[key]
+        end_allocations[key] = allocation
+        if event.get("exchange_sale"):
+            if allocation.keys() != {None} or allocation[None] <= 0:
+                raise ValueError(f"Exchange sale for {permno} must have positive cash proceeds.")
+            exchange_sales[key] = allocation[None]
+        if "delayed_sale" in event:
+            sale = event["delayed_sale"]
+            ticker = sale["ticker"]
+            trade_date = pd.Timestamp(sale["trade_date"])
+            price = float(sale["price_usd_per_old_share"])
+            month_sales = delayed_sales.setdefault(first_ineligible, {})
+            if (not isinstance(ticker, str) or ticker in month_sales or allocation.keys() != {ticker}
+                    or allocation[ticker] <= 0 or not np.isfinite(price) or price <= 0
+                    or trade_date.to_period("M").to_timestamp() != first_ineligible or event.get("exchange_sale")):
+                raise ValueError(f"Invalid delayed sale for {permno}.")
+            month_sales[ticker] = price / (starts.loc[key] * allocation[ticker])
+    for (date, permno), allocation in end_allocations.items():
+        if allocation and any(p in inactive_from and inactive_from[p] <= date + pd.DateOffset(months=1)
+                              for p in allocation):
+            raise ValueError(f"Settlement for {permno} uses a successor already inactive by the next formation.")
+    return inactive_from, end_allocations, exchange_sales, delayed_sales
+
+
+def run_backtest(
+    predictions_path: Path,
+    config: dict,
+    output_dir: Path,
+    corporate_actions_path: Path | None = None,
+) -> None:
     """Write holdings.parquet and monthly.csv for the four portfolio strategies."""
     portfolio = config["portfolio"]
     n_stocks, core, keep = (portfolio[key] for key in ("n_stocks", "buffer_core", "buffer_keep"))
@@ -199,8 +294,12 @@ def run_backtest(predictions_path: Path, config: dict, output_dir: Path) -> None
         raise ValueError("Require distinct finite nonnegative fee rates including the primary fee rate.")
 
     predictions = _load_predictions(predictions_path)
+    inactive_from, end_allocations, exchange_sales, delayed_sales = _load_corporate_actions(corporate_actions_path, predictions)
     months = []
     for date, month in predictions.groupby("date", sort=True):
+        if inactive_from:
+            retired = {permno for permno, first in inactive_from.items() if first <= date}
+            month = month.loc[~month["permno"].isin(retired)]
         if len(month) < n_stocks:
             raise ValueError(f"{date:%Y-%m}: only {len(month)} candidates for {n_stocks} holdings.")
         rf_values = month["risk_free"].to_numpy(dtype=float)
@@ -215,6 +314,16 @@ def run_backtest(predictions_path: Path, config: dict, output_dir: Path) -> None
         for date, month, rf in months:
             selected = _select_holdings(month, score_col, n_stocks, core, keep, buffered, previous_targets)
             previous_targets = set(selected.index)
+            for permno in selected.index:
+                key = (date, permno)
+                if key not in end_allocations:
+                    continue
+                previous_targets.remove(permno)
+                allocation = end_allocations[key]
+                result = np.nan if allocation is None else sum(allocation.values()) - 1.0
+                selected.loc[permno, ["stock_return", "stock_exret"]] = (result, result - rf)
+                if allocation is not None:
+                    previous_targets.update(p for p, factor in allocation.items() if p is not None and factor > 0)
             outcomes = selected[["stock_exret", "stock_return"]].to_numpy(dtype=float, na_value=np.nan)
             selected["outcome_available"] = np.isfinite(outcomes).all(axis=1)
             selected["strategy"] = strategy
@@ -223,7 +332,7 @@ def run_backtest(predictions_path: Path, config: dict, output_dir: Path) -> None
             strategy_months.append((summary, selected))
             holdings.append(selected[HOLDINGS_COLUMNS])
         for cost in costs:
-            records.extend(_account_path(strategy_months, cost))
+            records.extend(_account_path(strategy_months, cost, end_allocations, exchange_sales, delayed_sales))
 
     monthly = pd.DataFrame(records)
     output_dir = Path(output_dir)
@@ -258,8 +367,9 @@ def main() -> None:
     parser.add_argument("--predictions", type=Path, default=Path("work/results/predictions.parquet"))
     parser.add_argument("--config", type=Path, default=CODE_DIR / "config.json")
     parser.add_argument("--output", type=Path, default=Path("work/results"))
+    parser.add_argument("--corporate-actions", type=Path, help="Optional dated eligibility and settlement records")
     args = parser.parse_args()
-    run_backtest(args.predictions, load_config(args.config), args.output)
+    run_backtest(args.predictions, load_config(args.config), args.output, args.corporate_actions)
 
 
 if __name__ == "__main__":
