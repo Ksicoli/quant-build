@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window caption="0,0,0,36" roundcorner="5,5" size="300,500" >
+  <Font name="微软雅黑" size="12" bold="false" default="true" />
+  <Font name="微软雅黑" size="12" bold="true"/>  
+  <Font name="微软雅黑" size="12" bold="false" underline="true" />
+  <VerticalLayout  bkcolor="#FFFFFFFF" bordersize="3"  bkimage="file=&apos;SysConfigDialog/border_black.png&apos; corner=&apos;6,6,6,6&apos; " inset="3,3,3,3">
+    <HorizontalLayout name="header" height="35" bkcolor="#FF262626"  bkcolor2="#FFFFFFFF">
+	  <HorizontalLayout  padding="0,8,8,0" >
+	    <Text name="titleText" text="申请名单" padding="2,0,0,0" width="50" height="20" textpadding="0,0,0,0" font="1" textcolor="#FF000000" align="center"/>
+		<Control />
+		<Button name="closebtn" tooltip="关闭" padding="0,2,2,0" keyboard="false" height="16" width="16" normalimage="MsgDlg/close.png" hotimage="MsgDlg/close_h.png" pushedimage="MsgDlg/close_h.png"/>
+      </HorizontalLayout>
+    </HorizontalLayout>
+	
+
+	<HorizontalLayout  padding="0,8,8,0" height="30">
+	    <Text name="meb_size" text="" padding="2,2,0,0" width="30" height="16" textpadding="0,0,0,0" bkcolor="#3B5578" textcolor="#FF000000" align="center"/>
+		<Control />
+		<Button name="btn_allpass" text="全部通过"   visible="true"  padding="15,2,2,0" keyboard="false" height="30" width="60" normalimage="RoadShow/allpass_n.png" hotimage="RoadShow/allpass_f.png" pushedimage="RoadShow/allpass_c.png"/>
+	    <Button name="btn_change" text="切换到申请设置"  visible="true"  padding="15,2,2,0" keyboard="false" height="30" width="90" normalimage="RoadShow/btn.png" hotimage="RoadShow/btn_bk.png" pushedimage="RoadShow/btn.png"/>
+    </HorizontalLayout>
+
+	<HorizontalLayout  bkcolor="#FFFFFFFF"  padding="0,5,0,0">
+		<List name="RSMemList" header="hidden" bordersize="" bordercolor="85A6C7" itemshowhtml="true" vscrollbar="true"/>	
+	</HorizontalLayout>
+	  
+	<HorizontalLayout height="50" visible="false" >
+		<Button name="BtnOK" padding="110,20,0,0" bordersize="1" width="80" align="center" bordercolor="85A6C7" height="26" shortcut="Enter" text="确定" normalimage="RoadShow/pass_f.png" hotimage="RoadShow/pass_f.png" pushedimage="RoadShow/pass_f.png"/>
+	</HorizontalLayout>
+</VerticalLayout>  
+</Window>

@@ -1,0 +1,121 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>聊天</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
+    <link rel="stylesheet" href="css/module-content.css" />
+</head>
+<body>
+    <div id="msgview" class="im_mainbox_middle_main_contentbox">
+        <div class="im_mainbox_placeholder"></div>
+        <a style="display:none" href="vanish://vanish/:history" class="im_history_btn" id="im_history_btn">查看历史聊天记录</a>
+        <p class="im_message_weektip_t" id="hisline">以上是历史消息</p>
+    </div>
+
+    <script src="js/lib/jquery.min.js"></script>
+    <script src="js/lib/json2.min.js"></script>
+    <script src="js/lib/underscore.min.js"></script>
+    <script src="js/module-msgview.js"></script>
+
+    <!-- message -->
+    <script type="template/text" id="tpl_message1">
+        <div class="message <%= mtype %>">
+            <a href="vanish://vanish/:chat2?<%= uuid %>" <%= window.cdy %>>
+                <img src="<%= avatar %>" width="40" height="40" alt="<%= name %>" class="avatar" />
+            </a>
+            <i class="message_tip"></i>
+            <div class="message_content">
+                <div class="msg_shadowline" style="">
+                    <% if(mtype=="me"){ %>
+                        <div class="message_time"><%= time %></div>
+                        <div class="message_name"><a href="vanish://vanish/:chat2?<%= uuid %>" <%= window.cdy %>><%= name %></a></div>
+                    <%}%>
+                    <% if(mtype!="me"){ %>
+                        <div class="message_name"><a href="vanish://vanish/:chat2?<%= uuid %>" <%= window.cdy %>><%= name %></a></div>
+                        <div class="message_time"><%= time %></div>
+                    <%}%>
+                </div>
+                <p><%= content %></p>
+            </div>
+        </div>
+    </script>
+    <script type="template/text" id="tpl_message2">
+        <div class="message <%= mtype %>">
+            <a href="vanish://vanish/:chat2?<%= uuid %>" <%= window.cdy %>>
+                <img src="<%= avatar %>" width="40" height="40" alt="<%= name %>" class="avatar" />
+            </a>
+            <i class="message_tip"></i>
+            <div class="message_content">
+                <div class="msg_shadowline">
+                    <div class="message_name"><a href="vanish://vanish/:chat2?<%= uuid %>" <%= window.cdy %>><%= name %></a></div>
+                    <div class="message_time"><%= time %></div>
+                </div>
+                <p><a href="<%= src %>" <%= window.cdy %>><img src="<%= src %>" width="<%= width %>" height="<%= height %>" /></a></p>
+            </div>
+        </div>
+    </script>
+    <script type="template/text" id="tpl_message3">
+        <div class="message <%= mtype %>">
+            <a href="vanish://vanish/:chat2?<%= uuid %>" <%= window.cdy %>>
+                <img src="<%= avatar %>" width="40" height="40" alt="<%= name %>" class="avatar" />
+            </a>
+            <i class="message_tip"></i>
+            <div class="message_content">
+                <div class="msg_shadowline">
+                    <div class="message_name"><a href="vanish://vanish/:chat2?<%= uuid %>" <%= window.cdy %>><%= name %></a></div>
+                    <div class="message_time"><%= time %></div>
+                </div>
+                <p><%= content %></p>
+                <div class="message_goods J_goodsinfo" data-id="<%= goodsMsgId %>">
+                    <div class="loading"></div>
+                </div>
+            </div>
+        </div>
+    </script>
+    <script type="template/text" id="tpl_goodsinfo">
+        <% if (goodsTitle) { %>
+        <a hidefocus="true" href="<%= goodsUrl %>" <%= window.cdy %> class="message_goods_link">
+            <img src="<%= goodsPicurl %>" width="60" height="60" alt="<%= goodsTitle %>" />
+        </a>
+        <p class="message_goods_tit"><%= goodsTitle %></p>
+        <p class="message_goods_price">￥<%= goodsPrice %></p>
+        <% } %>
+    </script>
+    <script type="template/text" id="tpl_message4">
+        <p class="im_message_weektip"><span><i class="im_message_weektip_t">系统消息：</i><%= content %></span></p>
+    </script>
+    <script type="template/text" id="tpl_message5">
+        <p class="im_message_weektip">收到 <%= name %> 发送的文件：<i class="font-normal" title="<%= filepath %>">"<%= filename %>"</i> (<%= filesize %>) <a <%= window.cdy %> href="vanish://vanish/:openfile?<%= fileid %>">打开文件</a> <a <%= window.cdy %> href="vanish://vanish/:openfolder?<%= fileid %>">打开文件夹</a></p>
+    </script>
+    <script type="template/text" id="tpl_message15">
+        <p class="im_message_weektip">你发送文件：<i class="font-normal" title="<%= filepath %>">"<%= filename %>"</i> (<%= filesize %>) <a <%= window.cdy %> href="vanish://vanish/:openfile?<%= fileid %>">打开文件</a> <a <%= window.cdy %> href="vanish://vanish/:openfolder?<%= fileid %>">打开文件夹</a></p>
+    </script>
+    <script type="template/text" id="tpl_message25">
+        <p class="im_message_weektip"><%= name %> 发送了文件：<i class="font-normal" title="<%= filepath %>">"<%= filename %>"</i> <a <%= window.cdy %> href="vanish://vanish/:savefile?<%= fileid %>">下载保存</a> <a <%= window.cdy %> href="vanish://vanish/:saveasfile?<%= fileid %>">文件另存为</a></p>
+    </script>
+    <script type="template/text" id="tpl_message6">
+        <div class="message <%= mtype %>">
+            <a href="vanish://vanish/:chat2?<%= uuid %>" <%= window.cdy %>>
+                <img src="<%= avatar %>" width="40" height="40" alt="<%= name %>" class="avatar" />
+            </a>
+            <i class="message_tip"></i>
+            <div class="message_content">
+                <div class="msg_shadowline">
+                    <div class="message_name"><a href="vanish://vanish/:chat2?<%= uuid %>" <%= window.cdy %>><%= name %></a></div>
+                    <div class="message_time"><%= time %></div>
+                </div>
+                <p class="message_voice_line">
+                    <a class="message_voice J_voicebtn" <%= window.cdy %> data-id="<%= voiceid %>" href="vanish://vanish/:playvoice?<%= voiceid %>"></a>
+                    <span class="voice_info"><%= voicetime %></span>
+                    <span class="<%= voiceisread === 'true' ? '' : 'unread' %>"></span>
+                </p>
+            </div>
+        </div>
+    </script>
+    <!-- message end -->
+
+    <script>
+    </script>
+</body>
+</html>

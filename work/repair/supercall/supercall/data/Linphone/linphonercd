@@ -1,0 +1,12 @@
+[sip]
+sip_port=0
+sip_tcp_port=0
+sip_tls_port=51967
+default_proxy=0
+verify_server_certs=0
+verify_server_cn=0
+
+[proxy_0]
+reg_sendregister=0
+
+

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<config version="1.0">
+	<category id="0" name="登录服务器" base="http://121.201.108.221/">
+		<url id="1" name="登录" path="/client/user/index/login"/>
+		<url id="2" name="登出" path="/client/user/push/logout"/>
+		<url id="100" name="获取用户信息" path="/client/user/friend/get-member"/>
+		<url id="200" name="创建聊天群" path="/client/group/index/create"/>
+		<url id="201" name="获取聊天群列表" path="/client/group/index/get-group-list"/>
+		<url id="202" name="获取聊天群用户列表" path="/client/group/index/get-member-list"/>
+		<url id="203" name="邀请用户加入聊天群" path="/client/group/index/invite"/>
+		<url id="204" name="退出群组" path="/client/group/index/quit"/>
+                <url id="205" name="解散群组" path="/client/group/index/dismiss-group"/>
+                <url id="206" name="邀请加入群组" path="/client/group/index/invite"/>
+                <url id="207" name="获取群信息" path="/client/group/index/get-group-info"/>
+                <url id="208" name="剔除成员" path="/client/group/index/quit"/>
+                <url id="209" name="设置群组权限" path="/client/group/user/set-administrator"/>
+		<url id="300" name="获取公司列表" path="/client/book/index/get-company"/>
+		<url id="301" name="获取公司成员列表" path="/client/book/index/get-company-members"/>
+		<url id="302" name="获取部门成员列表" path="/client/book/index/get-member-list"/>
+		<url id="303" name="获取联系人列表" path="/client/tool/index/data-dump"/>
+		<url id="304" name="联系人申请" path="/client/user/friend/friend-apply"/>
+		<url id="305" name="同意联系人申请" path="/client/user/friend/friend-promise"/>
+		<url id="306" name="拒绝联系人申请" path="/client/user/friend/friend-reject"/>
+		<url id="307" name="联系人删除" path="/client/user/friend/friend-remove"/>
+		<url id="308" name="服务器数据上传及删除" path="/client/tool/index/data-handle"/>
+		<url id="400" name="获取个人push信息" path="/client/push/index/get-data"/>
+	</category>
+	<category id="1" name="路演服务器" base="http://172.20.200.72:9000">
+		<url id="1000" name="获取路演群信息" path="/sm-client/pc/getUserRoadShows"/>
+                <url id="1001" name="获取路演状态" path="/sm-client/pc/getRoadShowMsg"/>
+                <url id="1002" name="通过申请" path="/sm-client/pc/intoRoadShow"/>
+                <url id="1003" name="删除路演成员" path="/sm-client/pc/removeMenber"/>
+                <url id="1004" name="获取系统时间" path="/sm-client/pc/nowTime"/>
+                <url id="1005" name="邀请好友参加路演" path="/sm-client/pc/sendInvitation"/>
+                <url id="1006" name="登录" path="/sm-client/pc/login"/>
+                <url id="1007" name="退出" path="/sm-client/pc/loginOut"/>
+                <url id="1008" name="结束路演" path="/sm-client/pc/removeRoadShow"/>
+                <url id="1009" name="拒绝申请" path="/sm-client/pc/refuseInviation"/>
+                <url id="1010" name="获取文件列表" path="/sm-client/pc/getRoadShowFileList"/>
+                <url id="1011" name="获取个人名片" path="/sm-client/pc/getUserMsg"/>
+                <url id="1012" name="普通用户邀请" path="/sm-client/pc/application"/>
+             
+	</category>
+	<category id="2" name="文件服务器" base="http://42.159.240.33">
+		<url id="2001" name="上传" path="/dpadmin/uploadFile.php"/>
+	</category>
+	<category id="3" name="更新服务器" base="http://testft.10jqka.com.cn">
+		<url id="3001" name="更新文件列表" path="/thsft/jgbservice?reqtype=update_list&base=updatev20"/>
+		<url id="3002" name="是否有版本更新" path="/thsft/jgbservice?reqtype=vanish"/>
+		<url id="3011" name="更新包列表" path="/thsft/jgbservice?reqtype=update_list&base=updatev20"/>
+		<url id="3012" name="更新日志" path="getvinfo?vnum="/>
+	</category>
+	<category id="4" name="路演" base="http://testft.10jqka.com.cn:81">
+		<url id="4001" name="我的路演" path="/thsft/iFindService/IStrategy/road-show/my-road-show"/>
+		<url id="4002" name="路演中心" path="/thsft/iFindService/IStrategy/road-show"/>
+		<url id="4003" name="创建路演" path="/thsft/iFindService/IStrategy/road-show/create"/>
+	</category>
+</config>

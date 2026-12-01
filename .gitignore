@@ -28,3 +28,16 @@ venv/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# ============================================================
+# 收益修复工作区：脚本入库，但备份数据/中间文件/取证副本不入库
+# ============================================================
+work/repair/backup_*.parquet
+work/repair/dryrun*
+work/repair/*副本*
+work/repair/docs/
+work/repair/agent_out/
+work/repair/evidence_*.json
+work/repair/hints_full.csv
+work/repair/worklist_91.csv
+

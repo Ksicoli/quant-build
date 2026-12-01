@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Window>
+  <ListContainerElement name="InviteListItem" height="40">
+    <HorizontalLayout>
+      <VerticalLayout name="logo_container" width="30" padding="7,5,0,0">
+        <Control name="logo" width="30" height="30" />
+      </VerticalLayout>
+      <VerticalLayout padding="6,0,0,0" >
+        <HorizontalLayout padding="0,2,0,0">
+          <Label name="nickname" bordersize="0" width="120" textcolor="#FF000000" disabledtextcolor="#FF808080" />
+		  <Control />
+		  <Button name="OperateBtn" visible="true" width="57" height="24" padding="0,6,6,0" bkimage="file='RoadShow/pass_n.png' '" hotimage="file='RoadShow/pass_f.png' corner='2,3,2,2'" pushedimage="file='RoadShow/pass_c.png' corner='2,5,2,2'"  /> 
+		</HorizontalLayout>
+      </VerticalLayout>
+    </HorizontalLayout>
+  </ListContainerElement>
+</Window>

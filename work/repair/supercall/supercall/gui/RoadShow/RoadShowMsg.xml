@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window caption="0,0,0,36" roundcorner="4,4" size="500,300" >
+  <Font name="微软雅黑" size="12" bold="false" default="true" />
+  <Font name="微软雅黑" size="16" bold="true"/>  
+  <VerticalLayout bkcolor="#FF07182E" inset="3,3,3,3">
+    <HorizontalLayout name="header" height="50" bkcolor="#FF07182E">
+	  <HorizontalLayout  padding="0,8,8,0" >
+	    <Text name="titleText" text="提示" padding="2,2,0,0" width="150" height="16" textpadding="0,0,0,0" bkcolor="#3B5578" textcolor="#CCDCEC" align="center"/>
+		<Control />
+		<Button name="closebtn" tooltip="关闭" padding="0,2,2,0" keyboard="false" height="16" width="16" normalimage="MsgDlg/close.png" hotimage="MsgDlg/close_h.png" pushedimage="MsgDlg/close_h.png"/>
+      </HorizontalLayout>
+    </HorizontalLayout>
+	
+	<VerticalLayout  padding="0,0,0,0" >
+		<Text name="theme" text="热源要哈哈哈哈哈哈哈哈哈" padding="20,0,0,0" width="200" height="16" textpadding="0,0,0,0" bkcolor="#3B5578" textcolor="#CCDCEC" align="center"/>
+    </VerticalLayout>
+	
+	<VerticalLayout  padding="0,0,0,0" >
+	 <HorizontalLayout>
+	    <Label text="嘉宾:" padding="30,0,0,0" width="30" height="16" textpadding="0,0,0,0" bkcolor="#3B5578" textcolor="#CCDCEC" align="left"/>
+		<Text name="guest" text="风格的独特" padding="0,0,0,0" width="300" height="16" textpadding="0,0,0,0" bkcolor="#3B5578" textcolor="#CCDCEC" align="left"/>
+   	 </HorizontalLayout>
+   </VerticalLayout>
+
+   <VerticalLayout  padding="0,0,0,0" >
+    <HorizontalLayout>
+	    <Label text="时间:" padding="30,0,0,0" width="30" height="16" textpadding="0,0,0,0" bkcolor="#3B5578" textcolor="#CCDCEC" align="left"/>
+		<Text name="time" text="88888" padding="0,0,0,0" width="300" height="16" textpadding="0,0,0,0" bkcolor="#3B5578" textcolor="#CCDCEC" align="left"/>
+     </HorizontalLayout>
+   </VerticalLayout>
+
+	<VerticalLayout  padding="0,0,0,0" >
+	<HorizontalLayout>
+		<Label text="内容:" padding="30,0,0,0" width="30" height="16" textpadding="0,0,0,0" bkcolor="#3B5578" textcolor="#CCDCEC" align="left"/>
+	    <Text name="msginfor" text="5555" padding="20,0,0,0" width="300" height="16" textpadding="0,0,0,0" bkcolor="#3B5578" textcolor="#CCDCEC" align="left"/>
+		<Text name="msgCinfor" text="" padding="0,0,0,0" width="300" height="16" textpadding="0,0,0,0" bkcolor="#3B5578" textcolor="#CCDCEC" align="left"/>
+     </HorizontalLayout>
+   </VerticalLayout>
+    <VerticalLayout bkcolor="#FF07182E">
+		<HorizontalLayout >
+			<Button name="BtnOK" padding="150,20,0,0" bordersize="1" width="80" align="center" bordercolor="85A6C7" height="26" shortcut="Enter" text="参加" textcolor="#D4E4F4" hottextcolor="#CCDCEC"/>
+			<Button name="BtnCancel" padding="20,20,10,0" bordersize="1" width="80" align="center" bordercolor="85A6C7" height="26" shortcut="Enter" text="忽略" textcolor="#D4E4F4" hottextcolor="#CCDCEC"/>
+		</HorizontalLayout>
+	</VerticalLayout>  
+  </VerticalLayout>
+</Window>

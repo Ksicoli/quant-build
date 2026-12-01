@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window caption="0,0,0,36" roundcorner="4,4" size="480,250" >
+  <Font name="微软雅黑" size="12" bold="false" default="true" />
+  <Font name="微软雅黑" size="14" bold="true"/>
+  <!--Default name="Button" value="size=&quot;#8&quot; textcolor=&quot;#FFFFFF&quot; hottextcolor=&quot;#000000&quot; disabledtextcolor=&quot;#ffffff&quot; focusedtextcolor=&quot;#000000&quot; pushedtextcolor=&quot;#ffffff&quot; normalimage=&quot;file='LoginDialog/LoginBtnBack.png' corner='4,4,4,4' source='0,0,0,0'&quot; hotimage=&quot;file='LoginDialog/LoginBtnBack.png' corner='4,4,4,4' source='0,0,0,0'&quot; pushedimage=&quot;file='LoginDialog/LoginBtnBack.png' corner='4,4,4,4' source='0,0,0,0'&quot; disabledimage=&quot;file='LoginDialog/LoginBtnBack.png' corner='4,4,4,4' source='0,0,0,0'&quot;" /-->
+  <Default name="CheckBox" value="textcolor=&quot;#FFbac0c5&quot; hottextcolor=&quot;#CCDCEC&quot; selectedtextcolor=&quot;#CCDCEC&quot; disabledtextcolor=&quot;#FFbac0c5&quot; textpadding=&quot;20,0,0,0&quot; align=&quot;left&quot; selectedimage=&quot;file='LoginDialog/checked.png' dest='0,0,15,15'&quot; normalimage=&quot;file='LoginDialog/unchecked.png' dest='0,0,15,15'&quot;" />
+  <Default name="Option" value="textcolor=&quot;#FFbac0c5&quot; hottextcolor=&quot;#FF386382&quot; selectedtextcolor=&quot;#FF386382&quot; disabledtextcolor=&quot;#FFbac0c5&quot; textpadding=&quot;18,2,0,0&quot; align=&quot;left&quot; selectedimage=&quot;file='SysConfigDialog/radio_checked.png' source='0,0,10,10' dest='0,5,10,15'&quot; normalimage=&quot;file='SysConfigDialog/radio_unchecked.png' source='0,0,10,10' dest='0,5,10,15'&quot;" />
+
+  <VerticalLayout bkcolor="#FF85A6C7" inset="3,3,3,3">
+    <HorizontalLayout name="header" height="35" bkcolor="#FF07182E">
+      <HorizontalLayout  padding="0,8,8,0" >
+        <Text text="登录设置" padding="10,1,0,1"  height="35" bkcolor="#3B5578" textcolor="#CCDCEC" align="center" font="1"/>
+		<Control />
+		<Button name="closebtn" tooltip="关闭" keyboard="false" height="16" width="16" normalimage="LoginDialog/close.png" hotimage="LoginDialog/close_h.png" pushedimage="LoginDialog/close_h.png"/>
+      </HorizontalLayout>
+    </HorizontalLayout>
+    <VerticalLayout bkcolor="#FF07182E">
+		<HorizontalLayout height="30">
+			<Text text="代理设置" padding="40,1,20,1" font="1" bkcolor="#3B5578" textcolor="#CCDCEC" align="left"/>
+			<Combo name="proxy_type"  width="120" height="20"  normalimage="file='LoginDialog/Combo_nor.png' corner='2,2,24,2'" hotimage="file='LoginDialog/Combo_over.png' corner='2,2,24,2'" pushedimage="file='LoginDialog/Combo_over.png' corner='2,2,24,2'" >
+			  <ListLabelElement text="HTTP" selected="true" />
+              <ListLabelElement text="SOCKS 4" />
+              <ListLabelElement text="SOCKS 5" />
+			</Combo>
+			<CheckBox name="checkbox_proxy_switch" text="不使用代理" padding="115,1,0,1" width="80" height="20" bkcolor="#3B5578" />
+		</HorizontalLayout>
+		<HorizontalLayout height="30" bordercolor="85A6C7" >
+			<Text text="服务器：" padding="40,1,0,1" width="20" height="28" textpadding="5,5,5,5" bkcolor="#3B5578" textcolor="#CCDCEC" align="left"/>
+			<Edit name="server_name" bordersize="1" width="200" bkcolor="#FF07182E" padding="0,1,1,1" visible="true" height="28" textpadding="2,2,2,2" borderround="1,1" bordercolor="85A6C7" textcolor="#CCDCEC" multiline="false" />
+			<Text text="端口：" padding="10,1,0,1" width="20" height="28" textpadding="5,5,5,5" bkcolor="#3B5578" textcolor="#CCDCEC" align="left"/>
+			<Edit name="server_port" bordersize="1" width="80" bkcolor="#FF07182E" padding="0,1,1,1" visible="true" height="28" textpadding="2,2,2,2" borderround="1,1" bordercolor="85A6C7" textcolor="#CCDCEC" multiline="false" />
+		</HorizontalLayout>
+		<HorizontalLayout height="30" bordercolor="85A6C7" >
+			<Text text="用户名：" padding="40,1,0,1" width="20" height="28" textpadding="5,5,5,5" bkcolor="#3B5578" textcolor="#CCDCEC" align="left"/>
+			<Edit name="user_name" bordersize="1" width="200" bkcolor="#FF07182E" padding="0,1,1,1" visible="true" height="28" textpadding="2,2,2,2" borderround="1,1" bordercolor="85A6C7" textcolor="#CCDCEC" multiline="false"/>		
+			<Text text="密码：" padding="10,1,0,1" width="20" height="28" textpadding="5,5,5,5" bkcolor="#3B5578" textcolor="#CCDCEC" align="left"/>
+			<Edit name="user_passwd" bordersize="1" width="80" bkcolor="#FF07182E" padding="0,1,1,1" visible="true" height="28" textpadding="2,2,2,2" borderround="1,1" bordercolor="85A6C7" textcolor="#CCDCEC" multiline="false" password="true"/>		
+		</HorizontalLayout>
+		<HorizontalLayout name="debugLayout" padding="0,30,0,0" height="30">
+		    <Text text="服务器选择" padding="40,1,20,1" bkcolor="#3B5578" textcolor="#CCDCEC" align="left" font="1"/>
+			<Option text="正式服务器" name="formalServer" width="100"  group="serverGroup" />
+			<Option text="测试服务器" name="testServer" selected="true" padding="30,0,0,0" width="100" group="serverGroup" />						
+		</HorizontalLayout>
+		<HorizontalLayout />
+		<HorizontalLayout >
+			<Control />
+			<Button name="btn_ok" padding="0,0,20,2" bordersize="1" width="80" bordercolor="85A6C7" height="26" shortcut="Enter" text="确定" textcolor="#D4E4F4" hottextcolor="#CCDCEC"/>
+			<Button name="btn_cancel" padding="0,0,40,0" bordersize="1" width="80" bordercolor="85A6C7" height="26" text="取消" textcolor="#D4E4F4" hottextcolor="#CCDCEC"/>
+		</HorizontalLayout>
+	</VerticalLayout>  
+  </VerticalLayout>
+</Window>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Window>
+  <ListContainerElement height="66" name="ListGroupMembersItem">
+	<HorizontalLayout>
+	<!--Control width="1" bkcolor="#FFEEEEEE"/-->
+    <VerticalLayout>
+	  <HorizontalLayout height="20" padding="0,10,0,5">
+	    <Button name="fileImg" padding="5,0,5,0" width="16" height="20" enabled="false" bkimage="MainDlg/groupFileItemBtn.png" />
+		<Control />	
+		<Button name="download" tooltip="点击下载文件" text="下载" width="45" textcolor="#FFFFFFFF"  hottextcolor="#FF333333" normalimage="file='MainDlg/btn_bg_n.png' corner='4,4,4,4'" hotimage="file='MainDlg/btn_bg_n.png' corner='4,4,4,4'" pushedimage="file='MainDlg/btn_bg_p.png' corner='4,4,4,4'" padding="5,1,5,1" height="18" align="center"/>
+		<Button name="openfile" tooltip="点击打开文件" text="文件" width="45" textcolor="#FFFFFFFF"  hottextcolor="#FF333333" normalimage="file='MainDlg/btn_bg_n.png' corner='4,4,4,4'" hotimage="file='MainDlg/btn_bg_n.png' corner='4,4,4,4'" pushedimage="file='MainDlg/btn_bg_p.png' corner='4,4,4,4'" visible="false" padding="5,1,5,1" height="18" />
+		<Button name="openfolder" ptooltip="点击打开文件夹" text="文件夹" width="60" textcolor="#FFFFFFFF"  hottextcolor="#FF333333" normalimage="file='MainDlg/btn_bg_n.png' corner='4,4,4,4'" hotimage="file='MainDlg/btn_bg_n.png' corner='4,4,4,4'" pushedimage="file='MainDlg/btn_bg_p.png' corner='4,4,4,4'" visible="false" padding="5,1,5,1" height="18" />
+		<Button name="fileFail" text="下载失败" tooltip="点击重新下载" width="70" textcolor="#FFFFFFFF"  hottextcolor="#FF333333" normalimage="file='MainDlg/btn_bg_n.png' corner='4,4,4,4'" hotimage="file='MainDlg/btn_bg_n.png' corner='4,4,4,4'" pushedimage="file='MainDlg/btn_bg_p.png' corner='4,4,4,4'" padding="5,1,5,1" height="18" visible="false"  />
+	  </HorizontalLayout>
+	  <HorizontalLayout height="20" padding="0,0,0,10">
+		<Progress name="fileProgress" float="true" pos="5,5" width="160" height="8" hor="true" max="100" min="1" value="00" foreimage="MainDlg/btn_bk.png" isstretchfore="true" enabled="false"/>
+		<Label name="fileName" padding="5,3,5,3" text="test" height="20" endellipsis="true" textcolor="#FF000000" disabledtextcolor="#FF808080" />
+	  </HorizontalLayout>
+	  <Control height="1" bkcolor="#FFEEEEEE"/>
+   </VerticalLayout>
+   </HorizontalLayout>
+  </ListContainerElement>
+</Window>

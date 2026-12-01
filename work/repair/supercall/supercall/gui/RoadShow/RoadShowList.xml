@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Window>
+  <ListContainerElement name="RoadShowItem" height="40">
+    <HorizontalLayout bordersize="0" bordercolor="85A6C7">
+      <HorizontalLayout width="55" padding="7,5,0,0">
+	    <Control name="auth_pic" visible="false" padding="1,5,0,0" width="16" height="16" />
+        <Control name="guest_pic"  padding="3,0,0,0"  width="30" height="30" />
+      </HorizontalLayout>
+	  <VerticalLayout  padding="0,0,0,0">
+	      <Label name="nickname" text="" bordersize="0" width="165" height="20" endellipsis="true" textcolor="#FF000000" disabledtextcolor="#FF808080" align="left"/>
+		  <Button name="checkPersonalCardBtn" text="查看名片" width="60" height="20" visible="false" textcolor="#FF000000" disabledtextcolor="#FF808080" align="left" font="2"/>
+	  </VerticalLayout>
+	  <Label name="state" text="已通过" padding="0,7,0,0" bordersize="0" visible="false"  align="right" textcolor="#FF000000" disabledtextcolor="#FF808080" />
+	  <Button name="passbtn" padding="0,7,10,0" text="通过" height="25" width="50" bkcolor="FFDFE2E5" normalimage="RoadShow/pass_n.png" hotimage="RoadShow/pass_f.png" pushedimage="RoadShow/pass_c.png"/>
+	  <Button name="removebtn" padding="0,7,10,0" text="删除" height="25" width="50" visible="false" bkcolor="FFDFE2E5" normalimage="RoadShow/delete_n.png" hotimage="RoadShow/delete_f.png" pushedimage="RoadShow/delete_c.png"/>
+    </HorizontalLayout>
+  </ListContainerElement>
+</Window>

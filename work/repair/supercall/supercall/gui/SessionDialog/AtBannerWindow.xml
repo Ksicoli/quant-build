@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Window size="200,30" caption="0,0,0,3" sizebox="4,4,4,4" >
+  <Font name="微软雅黑" size="12" bold="false" default="true" />
+  <Font name="微软雅黑" size="14" bold="true"/>
+  <Default name="VScrollBar" value="button1normalimage=&quot;file=&apos;MainDialog/scrollbar.png&apos; source=&apos;0,0,8,7&apos;&quot; button1hotimage=&quot;file=&apos;MainDialog/scrollbar.png&apos; source=&apos;0,0,8,7&apos;&quot; button1pushedimage=&quot;file=&apos;MainDialog/scrollbar.png&apos; source=&apos;0,0,8,7&apos;&quot; button2normalimage=&quot;file=&apos;MainDialog/scrollbar.png&apos; source=&apos;0,18,8,25&apos;&quot; button2hotimage=&quot;file=&apos;MainDialog/scrollbar.png&apos; source=&apos;0,18,8,25&apos;&quot; button2pushedimage=&quot;file=&apos;MainDialog/scrollbar.png&apos; source=&apos;0,18,8,25&apos;&quot; thumbnormalimage=&quot;file=&apos;MainDialog/scrollbar.png&apos; source=&apos;0,25,8,72&apos; corner=&apos;2,2,2,2&apos;&quot; thumbhotimage=&quot;file=&apos;MainDialog/scrollbar.png&apos; source=&apos;0,25,8,72&apos; corner=&apos;2,2,2,2&apos;&quot; thumbpushedimage=&quot;file=&apos;MainDialog/scrollbar.png&apos; source=&apos;0,25,8,72&apos; corner=&apos;2,2,2,2&apos;&quot; bknormalimage=&quot;file=&apos;MainDialog/scrollbar.png&apos; source=&apos;0,6,8,17&apos;&quot;" />
+  
+  <VerticalLayout bkcolor="#FF2D4361" bordersize="1" bordercolor="#FF07182E">
+	<HorizontalLayout name="header" height="3">
+	</HorizontalLayout>
+	<HorizontalLayout padding="1,1,1,1">
+      <Button name="atBannerBtn" textcolor="#FFFFFFFF" width="170" align="center"/>
+	  <Button name="atBannerCloseBtn" width="16" height="16" padding="0,5,0,5"  normalimage="SessionDialog/close.png" hotimage="SessionDialog/close_h.png" pushedimage="SessionDialog/close_h.png" />
+    </HorizontalLayout>
+  </VerticalLayout>
+</Window>
