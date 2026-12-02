@@ -1,0 +1,1285 @@
+[
+  {
+    "permno": 13141,
+    "ticker": "WPX",
+    "first_ineligible_month": "2021-02-01",
+    "positions": [
+      {
+        "permno": 87137,
+        "usd_per_old_share": 8.50159
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/876661/000087666121000020/ruleprovisionnotice.htm",
+    "pricing": "DVN January 29 close of 16.46 in course panel. Recognize successor at month end."
+  },
+  {
+    "permno": 15390,
+    "ticker": "FIT",
+    "first_ineligible_month": "2021-02-01",
+    "positions": [
+      {
+        "permno": null,
+        "usd_per_old_share": 7.35
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/1447599/000119312521008670/d95819d8k.htm",
+    "pricing": "Fixed cash consideration also reconciles with the course return."
+  },
+  {
+    "permno": 12494,
+    "ticker": "RNET",
+    "first_ineligible_month": "2021-06-01",
+    "positions": [
+      {
+        "permno": 84348,
+        "usd_per_old_share": 9.81171
+      }
+    ],
+    "source": "https://www.nasdaqtrader.com/TraderNews.aspx?id=ECA2021-68",
+    "pricing": "VSAT closes at 53.18 on 2021-05-28 in course panel."
+  },
+  {
+    "permno": 14161,
+    "ticker": "FPRX",
+    "first_ineligible_month": "2021-05-01",
+    "positions": [
+      {
+        "permno": null,
+        "usd_per_old_share": 38
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/1175505/000119312521118566/d153048d8k.htm",
+    "pricing": "Fixed cash consideration also reconciles with the course return."
+  },
+  {
+    "permno": 83827,
+    "ticker": "MMAC",
+    "first_ineligible_month": "2021-09-01",
+    "positions": [
+      {
+        "permno": null,
+        "usd_per_old_share": 27.77
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/1003201/000110465921104715/tm2125050d1_8k.htm",
+    "pricing": "Fixed cash consideration also reconciles with the course return."
+  },
+  {
+    "permno": 14400,
+    "ticker": "NWHM",
+    "first_ineligible_month": "2021-10-01",
+    "positions": [
+      {
+        "permno": null,
+        "usd_per_old_share": 9
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/1574596/000119312521267372/d211443d8k.htm",
+    "pricing": "Fixed cash consideration also reconciles with the course return."
+  },
+  {
+    "permno": 20304,
+    "ticker": "MAAC",
+    "first_ineligible_month": "2021-11-01",
+    "positions": [
+      {
+        "ticker": "ROIV",
+        "usd_per_old_share": 7.94
+      }
+    ],
+    "source": "https://www.nasdaqtrader.com/TraderNews.aspx?id=ECA2021-213",
+    "pricing": "ROIV 2021-10 month-end close of 7.94. https://www.financecharts.com/stocks/ROIV/summary/market-cap"
+  },
+  {
+    "permno": 47677,
+    "ticker": "CBB",
+    "first_ineligible_month": "2021-10-01",
+    "positions": [
+      {
+        "permno": null,
+        "usd_per_old_share": 15.5
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/716133/000095015721000951/form8-k.htm",
+    "pricing": "Fixed cash consideration also reconciles with the course return."
+  },
+  {
+    "permno": 88468,
+    "ticker": "SPRT",
+    "first_ineligible_month": "2021-10-01",
+    "positions": null,
+    "source": "https://www.sec.gov/Archives/edgar/data/1104855/000119312521272911/d225961d8k.htm",
+    "pricing": null
+  },
+  {
+    "permno": 14457,
+    "ticker": "FLXN",
+    "first_ineligible_month": "2021-12-01",
+    "positions": null,
+    "source": "https://www.sec.gov/Archives/edgar/data/1419600/000110465921141653/tm2133207d11_8k.htm",
+    "pricing": null
+  },
+  {
+    "permno": 20424,
+    "ticker": "DDMX",
+    "first_ineligible_month": "2022-01-01",
+    "positions": [
+      {
+        "ticker": "CDRO",
+        "usd_per_old_share": 6.02
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/1828957/000182912621015613/codereonlineus_8k.htm",
+    "pricing": "CDRO 2021-12 month-end close of 6.02. https://www.digrin.com/stocks/detail/CDRO/price"
+  },
+  {
+    "permno": 14414,
+    "ticker": "SC",
+    "first_ineligible_month": "2022-02-01",
+    "positions": [
+      {
+        "permno": null,
+        "usd_per_old_share": 41.5
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/876661/000087666122000106/ruleprovisionnotice.htm",
+    "pricing": "Fixed cash consideration also reconciles with the course return."
+  },
+  {
+    "permno": 19202,
+    "ticker": "CSPR",
+    "first_ineligible_month": "2022-02-01",
+    "positions": [
+      {
+        "permno": null,
+        "usd_per_old_share": 6.9
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/876661/000087666122000084/ruleprovisionnotice.htm",
+    "pricing": "Fixed cash consideration also reconciles with the course return."
+  },
+  {
+    "permno": 20568,
+    "ticker": "APR",
+    "first_ineligible_month": "2022-04-01",
+    "positions": [
+      {
+        "permno": null,
+        "usd_per_old_share": 37.5
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/1735803/000119312522087485/d298098d8k.htm",
+    "pricing": "Fixed cash consideration also reconciles with the course return."
+  },
+  {
+    "permno": 81190,
+    "ticker": "VOLT",
+    "first_ineligible_month": "2022-05-01",
+    "positions": [
+      {
+        "permno": null,
+        "usd_per_old_share": 6
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/103872/000119312522117216/d329955d8k.htm",
+    "pricing": "Fixed cash consideration also reconciles with the course return."
+  },
+  {
+    "permno": 19622,
+    "ticker": "CMPI",
+    "first_ineligible_month": "2022-06-01",
+    "positions": [
+      {
+        "permno": null,
+        "usd_per_old_share": 10.5
+      }
+    ],
+    "source": "https://newsroom.regeneron.com/node/26731/pdf#page=1",
+    "pricing": "Fixed cash consideration also reconciles with the course return."
+  },
+  {
+    "permno": 10909,
+    "ticker": "CERN",
+    "first_ineligible_month": "2022-07-01",
+    "positions": [
+      {
+        "permno": null,
+        "usd_per_old_share": 95
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/804753/000119312522169841/d223229d8k.htm",
+    "pricing": "Fixed cash consideration also reconciles with the course return."
+  },
+  {
+    "permno": 11343,
+    "ticker": "SAFM",
+    "first_ineligible_month": "2022-08-01",
+    "positions": [
+      {
+        "permno": null,
+        "usd_per_old_share": 203
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/812128/000119312522200042/d382821d8k.htm",
+    "pricing": "Fixed cash consideration also reconciles with the course return."
+  },
+  {
+    "permno": 80640,
+    "ticker": "LJPC",
+    "first_ineligible_month": "2022-09-01",
+    "positions": [
+      {
+        "permno": null,
+        "usd_per_old_share": 6.23
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/920465/000119312522226110/d399465d8k.htm",
+    "pricing": "Fixed cash consideration also reconciles with the course return."
+  },
+  {
+    "permno": 92935,
+    "ticker": "SMED",
+    "first_ineligible_month": "2022-09-01",
+    "positions": [
+      {
+        "permno": null,
+        "usd_per_old_share": 8.75
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/898770/000114036122030856/brhc10041236_8k.htm",
+    "pricing": "Fixed cash consideration also reconciles with the course return."
+  },
+  {
+    "permno": 13876,
+    "ticker": "HMTV",
+    "first_ineligible_month": "2022-10-01",
+    "positions": [
+      {
+        "permno": null,
+        "usd_per_old_share": 7
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/1567345/000110465922099542/tm2225736d1_8k.htm",
+    "pricing": "Fixed cash consideration also reconciles with the course return."
+  },
+  {
+    "permno": 16183,
+    "ticker": "RNDB",
+    "first_ineligible_month": "2022-11-01",
+    "positions": [
+      {
+        "permno": null,
+        "usd_per_old_share": 27
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/1667161/000110465922107194/tm2227582d4_8k.htm",
+    "pricing": "Fixed cash consideration also reconciles with the course return."
+  },
+  {
+    "permno": 21373,
+    "ticker": "CNVY",
+    "first_ineligible_month": "2022-11-01",
+    "positions": [
+      {
+        "permno": null,
+        "usd_per_old_share": 10.5
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/1787640/000110465922107043/tm2227368d1_8k.htm",
+    "pricing": "Fixed cash consideration also reconciles with the course return."
+  },
+  {
+    "permno": 86593,
+    "ticker": "GBL",
+    "first_ineligible_month": "2022-11-01",
+    "positions": [
+      {
+        "permno": null,
+        "usd_per_old_share": 14.78
+      }
+    ],
+    "source": "https://gab-corporate-filings.s3.us-east-2.amazonaws.com/GAMI_2023_OTC_Annual_Report.pdf#page=4",
+    "pricing": "Last exchange close on 2022-10-06. https://chartexchange.com/symbol/nyse-gbl/historical/",
+    "exchange_sale": true,
+    "sale_evidence": {
+      "announced_on": "2022-09-16",
+      "notice": "https://www.sec.gov/Archives/edgar/data/1060349/000106034922000039/gbl8k091622.htm",
+      "trade_date": "2022-10-06",
+      "price": 14.78,
+      "price_source": "https://chartexchange.com/symbol/nyse-gbl/historical/"
+    }
+  },
+  {
+    "permno": 84734,
+    "ticker": "FBC",
+    "first_ineligible_month": "2023-01-01",
+    "positions": [
+      {
+        "permno": 79859,
+        "usd_per_old_share": 34.52986
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/1033012/000119312522295983/d416905d8k.htm",
+    "pricing": "NYCB closes at 8.6 on 2022-12-30 in course panel."
+  },
+  {
+    "permno": 93301,
+    "ticker": "AVEO",
+    "first_ineligible_month": "2023-02-01",
+    "positions": [
+      {
+        "permno": null,
+        "usd_per_old_share": 15
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/1325879/000119312523010990/d450299d8k.htm",
+    "pricing": "Fixed cash consideration also reconciles with the course return."
+  },
+  {
+    "permno": 91262,
+    "ticker": "AAWW",
+    "first_ineligible_month": "2023-04-01",
+    "positions": [
+      {
+        "permno": null,
+        "usd_per_old_share": 102.5
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/1135185/000110465923033984/tm239235d1_8k.htm",
+    "pricing": "Fixed cash consideration also reconciles with the course return."
+  },
+  {
+    "permno": 17973,
+    "ticker": "PRVB",
+    "first_ineligible_month": "2023-05-01",
+    "positions": [
+      {
+        "permno": null,
+        "usd_per_old_share": 25
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/1695357/000149315223013783/form8-k.htm",
+    "pricing": "Fixed cash consideration also reconciles with the course return."
+  },
+  {
+    "permno": 19572,
+    "ticker": "TIG",
+    "first_ineligible_month": "2023-05-01",
+    "positions": [
+      {
+        "permno": null,
+        "usd_per_old_share": 6.15
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/1801754/000114036123019510/brhc20051724_8k.htm",
+    "pricing": "Fixed cash consideration also reconciles with the course return."
+  },
+  {
+    "permno": 91727,
+    "ticker": "TA",
+    "first_ineligible_month": "2023-06-01",
+    "positions": [
+      {
+        "permno": null,
+        "usd_per_old_share": 86
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/1378453/000110465923060301/tm2315684d1_8k.htm",
+    "pricing": "Fixed cash consideration also reconciles with the course return."
+  },
+  {
+    "permno": 21292,
+    "ticker": "FMIV",
+    "first_ineligible_month": "2023-07-01",
+    "positions": null,
+    "source": "https://www.sec.gov/Archives/edgar/data/1842916/000121390023056478/ea181705-8k_forummerg4.htm",
+    "pricing": null
+  },
+  {
+    "permno": 62341,
+    "ticker": "PDCE",
+    "first_ineligible_month": "2023-09-01",
+    "positions": null,
+    "source": "https://www.sec.gov/Archives/edgar/data/77877/000110465923088136/tm2321729d8_8k.htm",
+    "pricing": null
+  },
+  {
+    "permno": 16068,
+    "ticker": "RETA",
+    "first_ineligible_month": "2023-10-01",
+    "positions": [
+      {
+        "permno": null,
+        "usd_per_old_share": 172.5
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/1358762/000119312523242619/d516210d8k.htm",
+    "pricing": "Fixed cash consideration also reconciles with the course return."
+  },
+  {
+    "permno": 18573,
+    "ticker": "SCPL",
+    "first_ineligible_month": "2023-11-01",
+    "positions": [
+      {
+        "permno": null,
+        "usd_per_old_share": 22.95
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/1760717/000110465923110660/tm2328754d2_8k.htm",
+    "pricing": "Fixed cash consideration also reconciles with the course return."
+  },
+  {
+    "permno": 87268,
+    "ticker": "CIR",
+    "first_ineligible_month": "2023-11-01",
+    "positions": [
+      {
+        "permno": null,
+        "usd_per_old_share": 56
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/1091883/000114036123048598/ef20012725_8k.htm",
+    "pricing": "Fixed cash consideration also reconciles with the course return."
+  },
+  {
+    "permno": 16308,
+    "ticker": "TRHC",
+    "first_ineligible_month": "2023-12-01",
+    "positions": [
+      {
+        "permno": null,
+        "usd_per_old_share": 10.5
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/1651561/000114036123051496/ef20014067_8k.htm",
+    "pricing": "Fixed cash consideration also reconciles with the course return."
+  },
+  {
+    "permno": 56822,
+    "ticker": "NWLI",
+    "first_ineligible_month": "2024-08-01",
+    "positions": [
+      {
+        "permno": null,
+        "usd_per_old_share": 500
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/1635984/000163598424000019/nwli-20240709.htm",
+    "pricing": "Fixed cash consideration also reconciles with the course return."
+  },
+  {
+    "permno": 84084,
+    "ticker": "HIBB",
+    "first_ineligible_month": "2024-08-01",
+    "positions": [
+      {
+        "permno": null,
+        "usd_per_old_share": 87.5
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/1017480/000114036124034113/ef20032973_form8k.htm",
+    "pricing": "Fixed cash consideration also reconciles with the course return."
+  },
+  {
+    "permno": 20064,
+    "ticker": "AAN",
+    "first_ineligible_month": "2024-11-01",
+    "positions": [
+      {
+        "permno": null,
+        "usd_per_old_share": 10.1
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/1821393/000182139324000152/aan-20241004.htm",
+    "pricing": "Fixed cash consideration also reconciles with the course return."
+  },
+  {
+    "permno": 15168,
+    "ticker": "VSTO",
+    "first_ineligible_month": "2024-12-01",
+    "positions": null,
+    "source": "https://www.sec.gov/Archives/edgar/data/1616318/000161631824000122/vsto-20241127.htm",
+    "pricing": null
+  },
+  {
+    "permno": 90716,
+    "ticker": "ATSG",
+    "first_ineligible_month": "2025-05-01",
+    "positions": [
+      {
+        "permno": null,
+        "usd_per_old_share": 22.5
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/894081/000095010325004720/dp227549_8k.htm",
+    "pricing": "Fixed cash consideration also reconciles with the course return."
+  },
+  {
+    "permno": 17890,
+    "ticker": "LSEA",
+    "first_ineligible_month": "2025-07-01",
+    "positions": [
+      {
+        "permno": null,
+        "usd_per_old_share": 11.3
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/1721386/000114036125023577/ef20050919_8k.htm",
+    "pricing": "Fixed cash consideration also reconciles with the course return."
+  },
+  {
+    "permno": 85372,
+    "ticker": "FARO",
+    "first_ineligible_month": "2025-08-01",
+    "positions": [
+      {
+        "permno": null,
+        "usd_per_old_share": 44
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/917491/000119312525161621/d97014d8k.htm",
+    "pricing": "Fixed cash consideration also reconciles with the course return."
+  },
+  {
+    "permno": 86979,
+    "ticker": "JNPR",
+    "first_ineligible_month": "2025-08-01",
+    "positions": [
+      {
+        "permno": null,
+        "usd_per_old_share": 40
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/1043604/000119312525154400/d912160d8k.htm",
+    "pricing": "Fixed cash consideration also reconciles with the course return."
+  },
+  {
+    "permno": 16905,
+    "ticker": "STR",
+    "first_ineligible_month": "2025-09-01",
+    "positions": null,
+    "source": "https://www.sec.gov/Archives/edgar/data/1949543/000087666125000611/ruleprovisionnotice.htm",
+    "pricing": null
+  },
+  {
+    "permno": 80795,
+    "ticker": "AMED",
+    "first_ineligible_month": "2025-09-01",
+    "positions": [
+      {
+        "permno": null,
+        "usd_per_old_share": 101
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/896262/000110465925078145/tm2523306d1_8k.htm",
+    "pricing": "Fixed cash consideration also reconciles with the course return."
+  },
+  {
+    "permno": 19898,
+    "ticker": "GHLD",
+    "first_ineligible_month": "2025-12-01",
+    "positions": [
+      {
+        "permno": null,
+        "usd_per_old_share": 20
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/1821160/000110465925116680/tm2532188d4_8k.htm",
+    "pricing": "Fixed cash consideration also reconciles with the course return."
+  },
+  {
+    "permno": 21297,
+    "ticker": "FYBR",
+    "first_ineligible_month": "2026-02-01",
+    "positions": [
+      {
+        "permno": null,
+        "usd_per_old_share": 38.5
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/20520/000114036126001612/ef20063382_8k.htm",
+    "pricing": "Fixed cash consideration also reconciles with the course return."
+  },
+  {
+    "permno": 12641,
+    "ticker": "AL",
+    "first_ineligible_month": "2026-05-01",
+    "positions": [
+      {
+        "permno": null,
+        "usd_per_old_share": 65
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/1487712/000119312526147571/d139383d8k.htm",
+    "pricing": "Fixed cash consideration also reconciles with the course return."
+  },
+  {
+    "permno": 76082,
+    "ticker": "CTRA",
+    "first_ineligible_month": "2026-06-01",
+    "positions": null,
+    "source": "https://www.sec.gov/Archives/edgar/data/858470/000110465926057278/tm2613882d1_8k.htm",
+    "pricing": null
+  },
+  {
+    "permno": 83124,
+    "ticker": "CSGS",
+    "first_ineligible_month": "2026-06-01",
+    "positions": [
+      {
+        "permno": null,
+        "usd_per_old_share": 80.7
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/1005757/000119312526224339/d154728d8k.htm",
+    "pricing": "Fixed cash consideration also reconciles with the course return."
+  },
+  {
+    "permno": 76838,
+    "ticker": "PRA",
+    "first_ineligible_month": "2026-07-01",
+    "positions": [
+      {
+        "permno": null,
+        "usd_per_old_share": 25
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/1127703/000112770326000032/pra-20260626.htm",
+    "pricing": "Fixed cash consideration also reconciles with the course return."
+  },
+  {
+    "permno": 82573,
+    "ticker": "FFIC",
+    "first_ineligible_month": "2026-07-01",
+    "positions": null,
+    "source": "https://www.sec.gov/Archives/edgar/data/923139/000119312526251765/d135457d8k.htm",
+    "pricing": null
+  },
+  {
+    "permno": 22132,
+    "ticker": "KORE",
+    "first_ineligible_month": "2026-08-01",
+    "positions": [
+      {
+        "permno": null,
+        "usd_per_old_share": 9.25
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/1855457/000114036126029039/ef20078282_8k.htm",
+    "pricing": "Fixed cash consideration also reconciles with the course return."
+  },
+  {
+    "permno": 22470,
+    "ticker": "AXH",
+    "first_ineligible_month": "2022-12-01",
+    "event_date": "2022-11-14",
+    "status": "eligibility_verified_valuation_pending",
+    "positions": null,
+    "source": "https://www.sec.gov/Archives/edgar/data/876661/000087666122001056/ruleprovisionnotice.htm",
+    "settlement_source": "https://www.sec.gov/Archives/edgar/data/1675634/000147793223005362/pixy_10q.htm",
+    "pricing": "NYSE suspended immediately. The sponsor reports the trust released funds on December 1. The final amount per remaining public share is unverified."
+  },
+  {
+    "permno": 22601,
+    "ticker": "SHCA",
+    "first_ineligible_month": "2023-01-01",
+    "event_date": "2022-12-27",
+    "status": "verified",
+    "positions": [
+      {
+        "permno": null,
+        "usd_per_old_share": 10.0
+      }
+    ],
+    "source": "https://www.nasdaqtrader.com/TraderNews.aspx?id=ECA2022-439",
+    "settlement_source": "https://www.sec.gov/Archives/edgar/data/1848558/000119312522311794/d439572dex991.htm",
+    "pricing": "Nasdaq finalized 10.00 USD per Class A share at December 27 close, with suspension December 28. The earlier 10.3174 USD was for shares already redeemed at the special meeting."
+  },
+  {
+    "permno": 12437,
+    "ticker": "RFP",
+    "first_ineligible_month": "2023-04-01",
+    "event_date": "2023-03-01",
+    "status": "cash_component_verified_valuation_pending",
+    "positions": null,
+    "verified_cash_usd_per_old_share": 20.5,
+    "scenario_cash_usd_per_old_share": 20.5,
+    "scenario_note": "Liquid cash account counts the verified payment and excludes the separately tracked non-transferable CVR.",
+    "source": "https://www.sec.gov/Archives/edgar/data/1393066/000119312523056328/d476016d8k.htm",
+    "cvr_closing_value_usd_per_old_share": 1.42,
+    "valuation_source": "https://www.fairfax.ca/wp-content/uploads/FFH-2023-Q1-Interim-Report-IFRS-17-Final.pdf#page=21",
+    "pricing": "20.50 USD cash plus one non-transferable CVR. Fairfax estimated 1.42 USD at closing from the pre-close common share price. Its estimate is not spendable cash or a verified March-end mark."
+  },
+  {
+    "permno": 11786,
+    "ticker": "SIVB",
+    "first_ineligible_month": "2023-04-01",
+    "event_date": "2023-03-10",
+    "status": "eligibility_verified_valuation_pending",
+    "positions": null,
+    "source": "https://www.sec.gov/Archives/edgar/data/719739/000119312523073665/d485308d8k.htm",
+    "settlement_source": "https://www.sec.gov/Archives/edgar/data/719739/000119312524254186/d904756dex993.htm",
+    "pricing": "Nasdaq trading halted March 10 and was suspended March 28. Subsequent cancellation in November 2024 does not supply a March 2023 valuation."
+  },
+  {
+    "permno": 90090,
+    "ticker": "SBNY",
+    "first_ineligible_month": "2023-04-01",
+    "event_date": "2023-03-13",
+    "status": "eligibility_verified_valuation_pending",
+    "positions": null,
+    "source": "https://www.nasdaq.com/press-release/nasdaq-halts-signature-bank-2023-03-13",
+    "settlement_source": "https://www.fdic.gov/news/press-releases/2023/pr23017.html",
+    "pricing": "The bank was closed March 12 and Nasdaq halted trading March 13. The 70.00 USD last sale is not a March-end exchange mark."
+  },
+  {
+    "permno": 16529,
+    "ticker": "ROCC",
+    "first_ineligible_month": "2023-07-01",
+    "event_date": "2023-06-20",
+    "status": "verified",
+    "positions": [
+      {
+        "permno": null,
+        "usd_per_old_share": 13.31
+      },
+      {
+        "ticker": "BTE",
+        "usd_per_old_share": 24.4174
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/77159/000110465923072968/tm2319143d1_8k.htm",
+    "price_source": "https://www.financecharts.com/stocks/BTE/summary/price",
+    "price_crosscheck": "https://www.digrin.com/stocks/detail/BTE/price",
+    "dividend_source": "https://www.sec.gov/Archives/edgar/data/1279495/000127949523000051/a996baytexconfirmsquarterl.htm",
+    "pricing": "13.31 USD cash and 7.49 BTE shares per Ranger Class A share. NYSE BTE closed at 3.26 USD on June 30, and its first dividend was declared in July. BTE has no row in the course panel. Fractional shares are approximated at the same mark."
+  },
+  {
+    "permno": 21888,
+    "ticker": "ZT",
+    "first_ineligible_month": "2023-07-01",
+    "event_date": "2023-06-16",
+    "status": "verified",
+    "positions": [
+      {
+        "permno": null,
+        "usd_per_old_share": 10.24600261
+      }
+    ],
+    "source": "https://www.nasdaqtrader.com/TraderNews.aspx?id=ECA2023-322",
+    "settlement_source": "https://www.sec.gov/Archives/edgar/data/1182704/000110465923070810/tm2318529-2_4seq1.xml",
+    "pricing": "June 15 last trading date. SEC Form 4 footnote gives the definitive redemption amount."
+  },
+  {
+    "permno": 15482,
+    "ticker": "UNVR",
+    "first_ineligible_month": "2023-09-01",
+    "event_date": "2023-08-01",
+    "status": "verified",
+    "positions": [
+      {
+        "permno": null,
+        "usd_per_old_share": 36.15
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/1494319/000119312523199985/d719737d8k.htm",
+    "pricing": "36.15 USD per share in the August 1 cash merger."
+  },
+  {
+    "permno": 16020,
+    "ticker": "SCWX",
+    "first_ineligible_month": "2025-03-01",
+    "event_date": "2025-02-03",
+    "status": "verified",
+    "positions": [
+      {
+        "permno": null,
+        "usd_per_old_share": 8.5
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/1468666/000095014225000239/eh250585750_8k.htm",
+    "pricing": "8.50 USD per Class A or Class B share in the February cash merger."
+  },
+  {
+    "permno": 17252,
+    "ticker": "AGS",
+    "first_ineligible_month": "2025-08-01",
+    "event_date": "2025-06-30",
+    "status": "verified",
+    "positions": [
+      {
+        "permno": null,
+        "usd_per_old_share": 12.5
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/1593548/000119312525152781/d905928d8k.htm",
+    "pricing": "12.50 USD per share. Item 3.01 confirms trading halted after the June 30 close, so a position formed at that close settles into cash in the July holding period."
+  },
+  {
+    "permno": 90885,
+    "ticker": "EVRI",
+    "first_ineligible_month": "2025-08-01",
+    "event_date": "2025-07-01",
+    "status": "verified",
+    "positions": [
+      {
+        "permno": null,
+        "usd_per_old_share": 14.25
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/1318568/000119312525153550/d159300d8k.htm",
+    "pricing": "14.25 USD per share in the July 1 cash merger."
+  },
+  {
+    "permno": 26825,
+    "ticker": "K",
+    "first_ineligible_month": "2026-01-01",
+    "event_date": "2025-12-11",
+    "status": "verified",
+    "positions": [
+      {
+        "permno": null,
+        "usd_per_old_share": 84.08
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/55067/000119312525315130/d90636d8k.htm",
+    "dividend_source": "https://newsroom.kellanova.com/2025-10-24-Kellanova-Declares-Regular-Dividend-of-0-58-per-Share-for-Fourth-Quarter",
+    "pricing": "83.50 USD cash merger consideration plus the 0.58 USD dividend with December 1 ex-date, for a position formed at the previous month-end."
+  },
+  {
+    "permno": 37154,
+    "ticker": "FONR",
+    "first_ineligible_month": "2026-07-01",
+    "event_date": "2026-06-03",
+    "status": "verified",
+    "positions": [
+      {
+        "permno": null,
+        "usd_per_old_share": 19.0
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/355019/000119312526255449/d121091d8k.htm",
+    "pricing": "19.00 USD for common stock and Class B. Other share classes received different amounts."
+  },
+  {
+    "permno": 81021,
+    "ticker": "USX",
+    "first_ineligible_month": "2023-08-01",
+    "event_date": "2023-07-01",
+    "status": "verified",
+    "positions": [
+      {
+        "permno": null,
+        "usd_per_old_share": 6.15
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/923571/000110465923078157/tm2320467d1_8k.htm",
+    "timing_source": "https://www.sec.gov/Archives/edgar/data/923571/000110465923078157/tm2320467d1_ex99-1.htm",
+    "price_source": "https://www.investing.com/equities/us-xpress-enterprises-inc-historical-data",
+    "pricing": "The buyer states a July 1 effective date, after the June 30 trading session. Class A shareholders received 6.15 USD."
+  },
+  {
+    "permno": 17073,
+    "ticker": "ESTE",
+    "first_ineligible_month": "2023-12-01",
+    "event_date": "2023-10-31",
+    "status": "verified",
+    "positions": [
+      {
+        "permno": 16021,
+        "usd_per_old_share": 19.00044
+      },
+      {
+        "permno": null,
+        "usd_per_old_share": 0.17352
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/10254/000119312523270505/d551345d8k.htm",
+    "dividend_source": "https://permianres.com/permian-resources-announces-third-quarter-2023-results/",
+    "pricing": "Trading ceased before November 1 open. Each share became 1.446 PR shares. Course November 30 close 13.14 USD plus the 0.12 USD November dividend per PR share. Fractional shares approximated at the same mark."
+  },
+  {
+    "permno": 88343,
+    "ticker": "PACW",
+    "first_ineligible_month": "2024-01-01",
+    "event_date": "2023-11-30",
+    "status": "verified",
+    "positions": [
+      {
+        "permno": 89482,
+        "usd_per_old_share": 8.822167
+      },
+      {
+        "permno": null,
+        "usd_per_old_share": 0.06569
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/1102112/000110465923122852/tm2331882d1_8k.htm",
+    "dividend_source": "https://investors.bancofcal.com/stock-info/dividends",
+    "pricing": "Trading halted after the November 30 close. Each share became 0.6569 BANC shares. Course December 29 close 13.43 USD plus the 0.10 USD dividend with December 14 ex-date per BANC share. Dividend recognized at ex-date."
+  },
+  {
+    "permno": 81696,
+    "ticker": "DISH",
+    "first_ineligible_month": "2024-02-01",
+    "event_date": "2023-12-31",
+    "status": "verified",
+    "positions": [
+      {
+        "permno": 92469,
+        "usd_per_old_share": 4.69824303
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/1001082/000110465924000088/tm2333859d17_8k.htm",
+    "pricing": "Merger effective December 31 at 11:59 p.m. ET, after formation. 0.350877 SATS shares per DISH Class A, with course January 31 close of 13.39 USD."
+  },
+  {
+    "permno": 22544,
+    "ticker": "ENER",
+    "first_ineligible_month": "2024-01-01",
+    "event_date": "2023-12-26",
+    "status": "exchange_redemption_estimate",
+    "positions": [
+      {
+        "permno": null,
+        "usd_per_old_share": 10.57854121
+      }
+    ],
+    "source": "https://www.nasdaqtrader.com/TraderNews.aspx?id=ECA2023-762",
+    "pricing": "December 26 common-share cancellation. Nasdaq published an approximate redemption of 10.57854121 USD per common share; model uses the published amount."
+  },
+  {
+    "permno": 20582,
+    "ticker": "CFIV",
+    "first_ineligible_month": "2024-01-01",
+    "event_date": "2023-12-07",
+    "status": "exchange_redemption_estimate",
+    "positions": [
+      {
+        "permno": null,
+        "usd_per_old_share": 10.57
+      }
+    ],
+    "source": "https://www.nasdaqtrader.com/TraderNews.aspx?id=ECA2023-695",
+    "pricing": "December 7 public-share cancellation and December 8 trading suspension. Nasdaq published an approximate 10.57 USD redemption per Class A share; model uses the published amount."
+  },
+  {
+    "permno": 20878,
+    "ticker": "TBCP",
+    "first_ineligible_month": "2024-01-01",
+    "event_date": "2023-12-11",
+    "status": "eligibility_verified_valuation_pending",
+    "positions": null,
+    "source": "https://www.sec.gov/Archives/edgar/data/1815753/000135445723000923/0001354457-23-000923-index.html",
+    "settlement_source": "https://www.sec.gov/Archives/edgar/data/1815753/000121390023094114/ea189711-8k_thunder3.htm",
+    "scenario_cash_usd_per_old_share": 10.22,
+    "scenario_note": "Use the issuer's estimated pre-tax redemption amount as scenario proceeds. The actual net payment is unverified.",
+    "pricing": "Issuer specified December 11 as the last trading date and Nasdaq filed Form 25. The 10.22 USD estimate excludes taxes; final net redemption to existing holders unverified."
+  },
+  {
+    "permno": 21313,
+    "ticker": "LCA",
+    "first_ineligible_month": "2024-03-01",
+    "event_date": "2024-02-27",
+    "status": "verified",
+    "positions": [
+      {
+        "permno": null,
+        "usd_per_old_share": 10.56378466
+      }
+    ],
+    "source": "https://www.nasdaqtrader.com/TraderNews.aspx?id=ECA2024-72",
+    "pricing": "Nasdaq lists last trading day February 27 and final Class A cash redemption of 10.56378466 USD."
+  },
+  {
+    "permno": 80926,
+    "ticker": "CPE",
+    "first_ineligible_month": "2024-05-01",
+    "event_date": "2024-04-01",
+    "status": "verified",
+    "positions": [
+      {
+        "permno": 39490,
+        "usd_per_old_share": 32.7762
+      },
+      {
+        "permno": null,
+        "usd_per_old_share": 0.260625
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/928022/000119312524083393/d811601d8k.htm",
+    "dividend_source": "https://investor.apacorp.com/stock-information/dividend-history/",
+    "pricing": "1.0425 APA shares per CPE share. Course April 30 close 31.44 USD plus the 0.25 USD dividend with April 19 ex-date per APA share. Dividend recognized at ex-date."
+  },
+  {
+    "permno": 57817,
+    "ticker": "JWN",
+    "first_ineligible_month": "2025-06-01",
+    "event_date": "2025-05-20",
+    "status": "verified",
+    "positions": [
+      {
+        "permno": null,
+        "usd_per_old_share": 24.6462
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/72333/000110465925051013/tm2515454d1_sc13e3a.htm",
+    "pricing": "24.25 USD merger payment plus 0.25 USD special dividend and 0.1462 USD stub dividend for May 19 holders."
+  },
+  {
+    "permno": 88183,
+    "ticker": "OPOF",
+    "first_ineligible_month": "2025-10-01",
+    "event_date": "2025-09-01",
+    "status": "verified",
+    "positions": [
+      {
+        "permno": null,
+        "usd_per_old_share": 41.0
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/740971/000110465925086430/tm2524816d1_8k.htm",
+    "pricing": "The published final allocation paid 41.00 USD to all non-election shares. The strategy makes no consideration election."
+  },
+  {
+    "permno": 13124,
+    "ticker": "VTLE",
+    "first_ineligible_month": "2026-01-01",
+    "event_date": "2025-12-15",
+    "status": "verified",
+    "positions": [
+      {
+        "permno": 22423,
+        "usd_per_old_share": 15.993018
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/1528129/000119312525319188/d64234d8k.htm",
+    "pricing": "1.9062 Crescent shares per Vital share, at the course December 31 close of 8.39 USD."
+  },
+  {
+    "permno": 13116,
+    "ticker": "CIVI",
+    "first_ineligible_month": "2026-02-01",
+    "event_date": "2026-01-30",
+    "status": "verified",
+    "positions": [
+      {
+        "permno": 78170,
+        "usd_per_old_share": 28.2315
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/1509589/000110465926008521/tm264358d6_8k.htm",
+    "pricing": "January 30 pre-open cessation. 1.45 SM Energy shares per Civitas share, at the course January 30 close of 19.47 USD."
+  },
+  {
+    "permno": 13622,
+    "ticker": "HOUS",
+    "first_ineligible_month": "2026-02-01",
+    "event_date": "2026-01-09",
+    "status": "verified",
+    "positions": [
+      {
+        "permno": 20916,
+        "usd_per_old_share": 17.97872
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/1398987/000119312526008327/d33443d8k.htm",
+    "pricing": "1.436 Compass Class A shares per Anywhere share, at the course January 30 close of 12.52 USD."
+  },
+  {
+    "permno": 80375,
+    "ticker": "ZEUS",
+    "first_ineligible_month": "2026-03-01",
+    "event_date": "2026-02-13",
+    "status": "verified",
+    "positions": [
+      {
+        "permno": 14855,
+        "usd_per_old_share": 44.74668
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/917470/000119312526051373/d37005d8k.htm",
+    "dividend_source": "https://www.sec.gov/Archives/edgar/data/1481582/000119312526059448/ryi-ex99_1.htm",
+    "pricing": "1.7105 Ryerson shares per Olympic share, at the course February 27 close of 26.16 USD for successor PERMNO 14855. The reported new dividend has a March record date."
+  },
+  {
+    "permno": 15064,
+    "ticker": "FFWM",
+    "first_ineligible_month": "2026-05-01",
+    "event_date": "2026-04-01",
+    "status": "verified",
+    "positions": [
+      {
+        "permno": 25336,
+        "usd_per_old_share": 5.6869488
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/1413837/000110465926038418/tm2610118d2_8k.htm",
+    "pricing": "0.16083 Sunflower shares per First Foundation share, at the course April 30 close of 35.36 USD."
+  },
+  {
+    "permno": 20592,
+    "ticker": "EDTX",
+    "first_ineligible_month": "2023-08-01",
+    "event_date": "2023-07-14",
+    "status": "market_halt_crosschecked_valuation_pending",
+    "positions": null,
+    "source": "https://basic.10jqka.com.cn/EDTX/",
+    "trading_source": "https://chartexchange.com/symbol/nasdaq-edtx/historical/",
+    "settlement_source": "https://www.nasdaqtrader.com/TraderNews.aspx?id=ECA2023-494",
+    "verified_later_redemption_usd_per_old_share": 10.34,
+    "pricing": "Historical halt time 09:41:31 ET on July 14, with no later transactions in the exchange history. The 63.24 USD quote is the July 14 last trade. Nasdaq's later corporate-action notice uses August 31 for cancellation and approximately 10.34 USD redemption; the latter is not a July-end valuation."
+  },
+  {
+    "permno": 89946,
+    "ticker": "AEL",
+    "first_ineligible_month": "2024-06-01",
+    "event_date": "2024-05-02",
+    "status": "verified",
+    "positions": [
+      {
+        "ticker": "BAM",
+        "usd_per_old_share": 17.8400736
+      },
+      {
+        "permno": null,
+        "usd_per_old_share": 39.0227632
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/1039828/000110465924056427/tm2413201d1_8k.htm",
+    "ratio_source": "https://infomemo.theocc.com/infomemos?number=54590#page=1",
+    "price_source": "https://www.financecharts.com/stocks/BAM/summary/price",
+    "dividend_source": "https://bam.brookfield.com/share-information/distributions",
+    "pricing": "Final 38.85 USD cash plus 0.45464 BAM shares. May 31 NYSE close 39.24 USD and May 31 record-date distribution of 0.38 USD per BAM share. BAM has no row in the course panel. Dividend accrual recognized in May."
+  },
+  {
+    "permno": 66739,
+    "ticker": "SBOW",
+    "first_ineligible_month": "2024-08-01",
+    "event_date": "2024-07-30",
+    "status": "verified",
+    "positions": [
+      {
+        "permno": 22423,
+        "usd_per_old_share": 38.21875
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/351817/000119312524188988/d860315d8k.htm",
+    "default_election_source": "https://crescentenergyco.com/files/doc_downloads/financial_tax_information/Attachment_to_Form-8937-CRGY-SBOW-9_12_24.pdf#page=2",
+    "pricing": "No election resulted in 3.125 CRGY shares per SilverBow share. Course July 31 CRGY close 12.23 USD."
+  },
+  {
+    "permno": 13253,
+    "ticker": "SLCA",
+    "first_ineligible_month": "2024-09-01",
+    "event_date": "2024-07-31",
+    "status": "verified",
+    "positions": [
+      {
+        "permno": null,
+        "usd_per_old_share": 15.5
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/1524741/000119312524189918/d878891d8k.htm",
+    "price_source": "https://ca.investing.com/equities/u.s.-silica-holdings-inc-historical-data",
+    "pricing": "July 31 trading through formation close of 15.49 USD; August 1 suspension. 15.50 USD cash recognized for the August holding interval."
+  },
+  {
+    "permno": 15069,
+    "ticker": "MRO",
+    "first_ineligible_month": "2024-12-01",
+    "event_date": "2024-11-22",
+    "status": "verified",
+    "positions": [
+      {
+        "permno": 13928,
+        "usd_per_old_share": 27.6267
+      },
+      {
+        "permno": null,
+        "usd_per_old_share": 0.11
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/876661/000087666124001100/ruleprovisionnotice.htm",
+    "ratio_source": "https://www.conocophillips.com/news-media/story/conocophillips-completes-acquisition-of-marathon-oil-corporation/",
+    "dividend_source": "https://www.sec.gov/Archives/edgar/data/101778/000010177824000136/mro-20240930.htm",
+    "pricing": "0.255 COP shares per Marathon share, at the course November 29 close of 108.34 USD. Add the 0.11 USD MRO cash dividend for November 15 holders. COP's November record date preceded the conversion."
+  },
+  {
+    "permno": 13604,
+    "ticker": "BERY",
+    "first_ineligible_month": "2025-05-01",
+    "event_date": "2025-04-30",
+    "status": "verified",
+    "positions": [
+      {
+        "ticker": "AMCR",
+        "usd_per_old_share": 67.6425
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/1378992/000110465925042492/tm2513602d1_8k.htm",
+    "price_source": "https://www.sec.gov/Archives/edgar/data/1748790/000174879025000023/amcr-20250630.htm",
+    "pricing": "7.25 Amcor shares per Berry share. Amcor's annual report gives its actual closing share price of 9.33 USD on April 30. AMCR has no row in the course panel."
+  },
+  {
+    "permno": 22086,
+    "ticker": "ENFN",
+    "first_ineligible_month": "2025-05-01",
+    "event_date": "2025-04-21",
+    "status": "verified",
+    "positions": [
+      {
+        "permno": 21898,
+        "usd_per_old_share": 10.633224
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/1868912/000110465925036869/tm2512751d1_8k.htm",
+    "pricing": "Final non-election consideration is 0.4676 CWAN shares, at the course April 30 close of 22.74 USD. Mixed consideration required an election."
+  },
+  {
+    "permno": 20548,
+    "ticker": "NSTB",
+    "first_ineligible_month": "2024-02-01",
+    "event_date": "2024-01-29",
+    "status": "eligibility_verified_valuation_pending",
+    "positions": null,
+    "source": "https://ir.theice.com/press/news-details/2024/NYSE-American-to-Commence-Delisting-Proceedings-Against-Northern-Star-Investment-Corp.-II-NSTB/default.aspx",
+    "price_source": "https://chartexchange.com/symbol/otc-nstb/historical/",
+    "settlement_source": "https://infomemo.theocc.com/infomemos?number=54311#page=1",
+    "pricing": "Exchange suspended immediately January 29. ChartExchange has January 26 at 10.49 USD and February 1 at 10.40 USD, with no January 31 transaction. A later 10.447 USD distribution left the Class A stock outstanding. Need January-end mark and an evidenced exit or carry policy."
+  },
+  {
+    "permno": 22100,
+    "ticker": "CNDA",
+    "first_ineligible_month": "2024-10-01",
+    "event_date": "2024-09-03",
+    "status": "eligibility_verified_valuation_pending",
+    "positions": null,
+    "source": "https://www.sec.gov/Archives/edgar/data/1851959/000110465924096359/tm2423221d1_8k.htm",
+    "price_candidate_source": "https://www.trading212.com/trading-instruments/invest/CNDA.US",
+    "valuation_source": "https://www.sec.gov/Archives/edgar/data/1851959/000141057824001719/cnda-20240930x10q.htm",
+    "pricing": "A broker labels September 30 at 10.53 USD, without enough venue and size information to verify an exit. The September 30 filing shows a 10.76 USD accounting redemption value and separately records the October 11 start on OTCQX. Neither observation verifies sale proceeds."
+  },
+  {
+    "permno": 14589,
+    "ticker": "ADMS",
+    "first_ineligible_month": "2021-12-01",
+    "positions": null,
+    "source": "https://www.nasdaqtrader.com/TraderNews.aspx?id=eca2021-259",
+    "pricing": "8.10 cash plus two contingent value rights, with no verified month-end total value."
+  },
+  {
+    "permno": 16466,
+    "ticker": "MOXC",
+    "first_ineligible_month": "2021-09-01",
+    "positions": [
+      {
+        "ticker": "MOXC",
+        "usd_per_old_share": 7.6
+      }
+    ],
+    "source": "https://www.sec.gov/Archives/edgar/data/1864055/000149315221020364/form6-k.htm",
+    "pricing": "https://www.digrin.com/stocks/detail/ABTS/price"
+  }
+]
