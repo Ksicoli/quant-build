@@ -1,0 +1,101 @@
+% Compile with XeLaTeX from work/report in the repository or delivery package.
+\documentclass[11pt,a4paper,UTF8,fontset=fandol]{ctexart}
+\usepackage[margin=2.35cm,top=2.1cm,bottom=2.0cm]{geometry}
+\usepackage{fontspec,amsmath,graphicx,booktabs,tabularx,array,setspace,caption,xcolor,hyperref,fancyhdr}
+\setmainfont{TeX Gyre Termes}
+\definecolor{ink}{HTML}{173943}
+\definecolor{muted}{HTML}{435963}
+\definecolor{rulegray}{HTML}{CCD6D9}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={谢秉航},pdftitle={美股量化策略的样本外评估}}
+\graphicspath{{./results/}{../results/}{work/report/results/}{work/results/}}
+\setstretch{2}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\captionsetup{font={small,stretch=1},labelfont=bf,labelsep=quad,skip=3pt}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{muted} ECON1501\quad 美股量化策略}
+\fancyhead[R]{\small\color{muted} 实证结果}\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\headheight}{16pt}
+\newcommand{\sect}[1]{\noindent{\large\bfseries\color{ink}#1}\par\vspace{2pt}}
+\newcommand{\subh}[1]{\noindent{\bfseries\color{ink}#1}\par}
+\newcommand{\src}[1]{{\par\footnotesize\setstretch{1.12}\noindent\color{muted}#1\par}}
+\newcommand{\fig}[3]{\par\vspace{2pt}{\centering\setstretch{1}\includegraphics[width=#2\linewidth]{#1}\par{\small #3\par}}\vspace{3pt}}
+\newcommand{\repo}{https://github.com/Ragnarokii-Y/quant-build/blob/fcf2481d60a769f4ed91815a8931f119777b1280/}
+\begin{document}
+\sect{4.1\quad 样本外预测：Huber-Ridge 改善了横截面排序}
+2021 年 1 月至 2026 年 8 月，187,865 个候选股票月中有 187,028 个具备实际收益，覆盖率为 99.55\%。两个模型共用这些标签。历史均值按年估计，同年对所有股票给出同一预测，月度 Rank IC 无定义。
+
+\begin{center}\setstretch{1.08}\small
+\captionof{table}{同一组实际标签上的样本外预测表现}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule
+预测模型 & MSE & $R^2_{\mathrm{OOS}}$ & 月均 Rank IC & IC 中位数 & IC 为正月份 \\\midrule
+历史均值 & 0.023640 & $-0.109\%$ & — & — & —\\
+Ridge & 0.023647 & $-0.137\%$ & $-0.0080$ & $-0.0095$ & 29/68\\
+Huber-Ridge & 0.023648 & $-0.141\%$ & $+0.0438$ & $+0.0273$ & 40/68\\\bottomrule
+\end{tabular*}\end{center}
+
+三个模型的平方误差都略高于零超额收益基准。$R^2_{\mathrm{OOS}}$ 的分母是实际超额收益的平方和。Rank IC 衡量同月预测与实际收益排名的相关性。Huber 损失降低大残差对拟合的影响，本期排序有所改善，平方误差略有上升。
+
+\fig{figures/forecast_ic.png}{.73}{图 1\quad 月度 Rank IC 的累加及同月模型差。上图纵轴为相关系数之和。}
+\fig{figures/coverage.png}{.67}{图 2\quad 全部 68 个持有月的候选股票、可用标签及四组缺失持仓。}
+\src{数据为小组主分支提交 \texttt{fcf2481} 的\href{\repo work/results/predictions.parquet}{预测快照}及\href{\repo work/results/model_fits.csv}{年度模型记录}。每个股票月等权计入 MSE，每个月等权计入平均 IC。}
+\newpage
+\sect{4.3\quad 四组投资绩效与可评估区间}
+A、B 分别按 Ridge 和 Huber-Ridge 直接选前 150 只股票。C、D 对对应模型采用缓冲换仓，每月仍等权持有 150 只。最新预测在 2021 年 2 月的 A、D 持仓中首次出现缺失收益。保留持仓后，四组共同可连续核算的区间只有 2021 年 1 月；A、B、C、D 各自的连续长度为 1、5、4、1 个月。
+
+\begin{center}\setstretch{1.05}\small
+\captionof{table}{主分支默认回测，双边成交额按每美元 10 bps 收费}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule
+ & A 直选 & B 直选 & C 缓冲 & D 缓冲 & 现金\\\midrule
+2021 年 1 月净总收益 & 11.91\% & 8.59\% & 11.91\% & 8.59\% & 0.0046\%\\
+共同完整的 22 个月月均毛收益 & 0.71\% & 1.92\% & 0.77\% & 1.95\% & —\\\bottomrule
+\end{tabular*}\end{center}
+
+首月四组均从现金建仓，成交额约等于期初净值，成本为 0.10\%。同一模型的直选组与缓冲组首次建仓相同。只有一个月时无法估计月收益标准差或夏普比率。另有 22 个非必然连续的月份，四组当月目标持仓的收益均完整，可比较单月毛收益的算术均值。缺口后的漂移权重无法恢复，这些月份不能串接成净值曲线。
+
+\fig{figures/performance.png}{.77}{图 3\quad 从期初 1 元建仓。首月同模型策略的净值曲线重合。}
+\fig{figures/cost_sensitivity.png}{.94}{图 4\quad 主分支四档费率。CAGR 仅由一个月外推，夏普比率无估计值。}
+\src{资料来自\href{\repo work/results/data_audit.csv}{成员 A 的审计表}与\href{\repo work/code/backtest.py}{成员 C 的回测代码}。覆盖率的分母是全部候选股票，净值核算要求所选持仓的结果完整。}
+\newpage
+\sect{4.3（续）\quad 公司行动估值情景下的长期表现}
+成员 C 另行发布了三套基于较早预测快照的月表。保留未决缺口、仅采用两项现金处理、再加入两项停牌证券估值和延后退出假设后，四组共同连续区间分别为 26、36、68 个月。下表只对最后一个情景的 68 个月进行同期比较。
+
+\begin{center}\setstretch{1.1}\small
+\captionof{table}{C 已发布的完整估值情景，2021 年 1 月至 2026 年 8 月，10 bps}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
+组合 & 累计净收益 & 净 CAGR & 年化波动 & 年化夏普 & 最大回撤 & 月均成交额\\\midrule
+A\quad Ridge 直选 & 77.38\% & 10.64\% & 25.52\% & 0.399 & $-44.23\%$ & 73.34\%\\
+B\quad Huber 直选 & 90.90\% & 12.09\% & 17.71\% & 0.555 & $-19.63\%$ & 61.72\%\\
+C\quad Ridge 缓冲 & 82.72\% & 11.22\% & 25.68\% & 0.419 & $-42.67\%$ & 53.99\%\\
+D\quad Huber 缓冲 & 90.84\% & 12.08\% & 17.28\% & 0.565 & $-19.03\%$ & 42.49\%\\
+现金 & 19.58\% & 3.21\% & 0.59\% & — & 0.00\% & 0.00\%\\\bottomrule
+\end{tabular*}\end{center}
+
+D 组净值从 2021 年 12 月峰值回落至 2022 年 9 月谷值，最大回撤为 19.03\%；最差单月同为 2022 年 9 月，净收益为 $-9.10\%$。四档费率 0、10、25、50 bps 下，D 组净 CAGR 依次为 12.65\%、12.08\%、11.23\%、9.84\%。成交额计入买卖两侧，现金基准采用持有月的隐含无风险收益。
+
+\fig{published_scenarios/estimated_performance.png}{.87}{图 5\quad C 的完整估值情景。总收益从期初 1 元财富开始复利。}
+\src{\href{\repo work/repair/c-backtest/README.md}{情景说明}及\href{\repo work/repair/c-backtest/estimated-68-month/monthly.csv}{已发布月表}。RFP 只计现金、TBCP 采用税前赎回估算，NSTB 与 CNDA 采用估值代理和延后退出价。该快照与第 4.1 节不同。}
+\newpage
+\sect{4.4\quad 配对检验、收益集中度与分段结果}
+\subh{排序改善具有统计支持，净收益差异仍不确定}
+对相同月份的差值做移动区块自助法，区块长 6 个月，从所有重叠区块有放回抽样，拼接至原样本长度。随机种子为 2026，重复 2,000 次。主分支 Huber 与 Ridge 的月均 IC 差为 $+0.0518$，95\% 百分位区间为 $[0.0215,\,0.0856]$。主分支共同净值不足 12 个月，收益差不作区间估计。C 的 68 个月完整估值情景可作以下独立检验。
+
+\begin{center}\setstretch{1.1}\small
+\captionof{table}{C 的完整估值情景，每月配对差，单位为基点（bps）}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+比较 & 毛收益差 & 交易成本节省 & 净收益差 & 净收益差的 95\% 区间\\\midrule
+B 减 A，模型变化 & $-4.12$ & $1.16$ & $-2.96$ & $[-72.33,\ 120.10]$\\
+C 减 A，Ridge 缓冲 & $2.75$ & $1.93$ & $4.68$ & $[-10.06,\ 15.74]$\\
+D 减 B，Huber 缓冲 & $-2.60$ & $1.92$ & $-0.68$ & $[-9.20,\ 9.00]$\\
+D 减 A，综合变化 & $-6.72$ & $3.08$ & $-3.63$ & $[-75.93,\ 122.43]$\\\bottomrule
+\end{tabular*}\end{center}
+
+D 对 B 的成本节省区间为 $[1.70,\,2.16]$ bps。缓冲区减少了交易，但两组持仓的毛收益也有差异，四项净收益差区间均覆盖零。D 较 A 的复合净收益更高，同时月均算术净收益略低；两组的波动与收益路径不同。
+
+\subh{贡献最大的月份和证券}
+C 的完整情景中，D 组净超额收益最高的三个月是 2022 年 10 月（11.21\%）、2024 年 11 月（10.15\%）和 2023 年 6 月（10.03\%）。主分支 22 个共同可算毛收益的月份中，D 组前三为 2023 年 1 月、2024 年 7 月、2026 年 4 月，毛超额收益分别为 13.17\%、11.49\%、10.48\%。同一批月份中，按目标权重乘个股超额收益逐月相加，DBI、ENVA、OGN、BBBY、TLRY 排名前五，合计占正贡献证券合计值的 5.20\%。该排名只对应这 22 个月。
+
+\subh{数据来源切换与样本长度}
+主分支 2021--2025 年与 2026 年 1--8 月的 Huber 平均 IC 分别为 0.0417 和 0.0597，Ridge 分别为 $-0.0153$ 和 0.0460。对应的 D 组静态月均毛收益为 1.36\% 和 7.86\%，可比较月份仅 20 和 2 个。2026 年的数据来自 Compustat，8 月源记录最晚到 28 日。短样本与来源变化限制了分段结论。
+\src{计算依据为本组冻结月表与 D 的配对检验和归因表。AI 辅助编写评估程序、核对数表及整理文字和展示材料。}
+\end{document}
